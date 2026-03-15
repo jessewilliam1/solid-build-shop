@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Instagram, Facebook, Mail, Phone } from "lucide-react";
+import { Instagram, Facebook, Mail, Phone, MapPin } from "lucide-react";
 import { storeConfig } from "@/data/store";
 import { Button } from "@/components/ui/button";
 
@@ -41,23 +41,17 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Políticas */}
+          {/* Endereço & Contato */}
           <div>
-            <h4 className="mb-4 text-sm font-bold uppercase tracking-wider">Políticas</h4>
-            <ul className="space-y-2 text-sm text-primary-foreground/70">
-              <li><span className="cursor-pointer hover:text-primary-foreground transition-colors">Política de Trocas</span></li>
-              <li><span className="cursor-pointer hover:text-primary-foreground transition-colors">Política de Privacidade</span></li>
-              <li><span className="cursor-pointer hover:text-primary-foreground transition-colors">Termos de Uso</span></li>
-            </ul>
-          </div>
-
-          {/* Contato */}
-          <div>
-            <h4 className="mb-4 text-sm font-bold uppercase tracking-wider">Contato</h4>
+            <h4 className="mb-4 text-sm font-bold uppercase tracking-wider">Endereço</h4>
             <ul className="space-y-3 text-sm text-primary-foreground/70">
+              <li className="flex items-start gap-2">
+                <MapPin className="h-4 w-4 shrink-0 mt-0.5" />
+                <span>Av. João Câmara, Nº 642<br />Novo Aleixo<br />Manaus – AM<br />CEP 69098-165</span>
+              </li>
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4 shrink-0" />
-                <span>{storeConfig.contact.phone}</span>
+                <span>{storeConfig.contact.whatsappDisplay}</span>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 shrink-0" />
@@ -75,6 +69,16 @@ const Footer = () => {
                 </Button>
               </a>
             </div>
+          </div>
+
+          {/* Políticas */}
+          <div>
+            <h4 className="mb-4 text-sm font-bold uppercase tracking-wider">Políticas</h4>
+            <ul className="space-y-2 text-sm text-primary-foreground/70">
+              <li><span className="cursor-pointer hover:text-primary-foreground transition-colors">Política de Trocas</span></li>
+              <li><span className="cursor-pointer hover:text-primary-foreground transition-colors">Política de Privacidade</span></li>
+              <li><span className="cursor-pointer hover:text-primary-foreground transition-colors">Termos de Uso</span></li>
+            </ul>
           </div>
         </div>
 
@@ -98,7 +102,7 @@ const Footer = () => {
 
         {/* Copyright */}
         <div className="mt-8 border-t border-primary-foreground/10 pt-6 text-center text-xs text-primary-foreground/50">
-          © {new Date().getFullYear()} {storeConfig.name}. Todos os direitos reservados.
+          © {new Date().getFullYear()} {storeConfig.name}. Todos os direitos reservados. | Material de construção em Manaus – AM
         </div>
       </div>
     </footer>
