@@ -32,15 +32,14 @@ const Products = () => {
       <section className="bg-primary py-10">
         <div className="container mx-auto px-4">
           <h1 className="text-2xl font-bold text-primary-foreground md:text-3xl" style={{ fontFamily: 'Montserrat, sans-serif' }}>
-            Nossos Produtos
+            Material de Construção em Manaus
           </h1>
-          <p className="mt-2 text-sm text-primary-foreground/70">Encontre os melhores materiais para sua obra.</p>
+          <p className="mt-2 text-sm text-primary-foreground/70">Material elétrico e hidráulico das melhores marcas. Peça pelo WhatsApp.</p>
         </div>
       </section>
 
       <section className="py-8 bg-background">
         <div className="container mx-auto px-4">
-          {/* Filters */}
           <div className="mb-8 flex flex-wrap gap-3">
             <Select value={categoryFilter} onValueChange={(v) => { setSearchParams(v === "all" ? {} : { categoria: v }); }}>
               <SelectTrigger className="w-48"><SelectValue placeholder="Categoria" /></SelectTrigger>

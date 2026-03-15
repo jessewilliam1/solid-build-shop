@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ShoppingCart, Eye } from "lucide-react";
+import { MessageCircle, Eye } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { Product } from "@/data/products";
@@ -16,30 +16,25 @@ const badgeColors: Record<string, string> = {
 };
 
 const ProductCard = ({ product }: ProductCardProps) => {
-  const discount = product.oldPrice
-    ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100)
-    : 0;
+  const altText = `${product.name} material ${product.category === "eletrica" ? "elétrico" : "hidráulico"} em Manaus`;
 
   return (
     <div className="group relative flex flex-col overflow-hidden rounded-lg border bg-card shadow-sm transition-all hover:shadow-md">
-      {/* Badge */}
       {product.badge && (
         <div className="absolute left-3 top-3 z-10">
           <Badge className={badgeColors[product.badge] || ""}>{product.badge}</Badge>
         </div>
       )}
 
-      {/* Image */}
       <Link to={`/produto/${product.id}`} className="relative aspect-square overflow-hidden bg-muted">
         <img
           src={product.images[0]}
-          alt={product.name}
+          alt={altText}
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           loading="lazy"
         />
       </Link>
 
-      {/* Info */}
       <div className="flex flex-1 flex-col p-4">
         <p className="text-xs text-muted-foreground">{product.brand}</p>
         <Link to={`/produto/${product.id}`}>
@@ -50,29 +45,16 @@ const ProductCard = ({ product }: ProductCardProps) => {
         <p className="mt-1 text-xs text-muted-foreground">{product.unit}</p>
 
         <div className="mt-auto pt-3">
-          {product.oldPrice && (
-            <div className="flex items-center gap-2">
-              <span className="text-xs text-muted-foreground line-through">
-                R$ {product.oldPrice.toFixed(2).replace(".", ",")}
-              </span>
-              {discount > 0 && (
-                <span className="text-xs font-bold text-red-500">-{discount}%</span>
-              )}
-            </div>
-          )}
           <p className="text-lg font-bold text-foreground">
             R$ {product.price.toFixed(2).replace(".", ",")}
           </p>
-          {product.installment && (
-            <p className="text-xs text-muted-foreground">{product.installment}</p>
-          )}
         </div>
 
         <div className="mt-3 flex gap-2">
           <a href={product.buyLink} target="_blank" rel="noopener noreferrer" className="flex-1">
-            <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90 text-xs" size="sm">
-              <ShoppingCart className="mr-1 h-3.5 w-3.5" />
-              Comprar
+            <Button className="w-full bg-green-600 text-white hover:bg-green-700 text-xs" size="sm">
+              <MessageCircle className="mr-1 h-3.5 w-3.5" />
+              Pedir no WhatsApp
             </Button>
           </a>
           <Link to={`/produto/${product.id}`}>

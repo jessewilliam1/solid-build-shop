@@ -1,5 +1,5 @@
 import { useParams, Link } from "react-router-dom";
-import { ShoppingCart, MessageCircle, ArrowLeft } from "lucide-react";
+import { MessageCircle, ArrowLeft } from "lucide-react";
 import Layout from "@/components/Layout";
 import ProductCard from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
@@ -24,8 +24,8 @@ const ProductDetail = () => {
   }
 
   const related = products.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 4);
-  const discount = product.oldPrice ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100) : 0;
-  const whatsappUrl = `https://wa.me/${storeConfig.contact.whatsapp}?text=${encodeURIComponent(`Olá! Gostaria de saber mais sobre: ${product.name}`)}`;
+  const whatsappUrl = `https://wa.me/${storeConfig.contact.whatsapp}?text=${encodeURIComponent(`Olá, vim pelo site e tenho interesse neste produto: ${product.name}`)}`;
+  const altText = `${product.name} material ${product.category === "eletrica" ? "elétrico" : "hidráulico"} em Manaus`;
 
   return (
     <Layout>
@@ -38,13 +38,13 @@ const ProductDetail = () => {
           {/* Gallery */}
           <div className="space-y-4">
             <div className="aspect-square overflow-hidden rounded-lg border bg-muted">
-              <img src={product.images[0]} alt={product.name} className="h-full w-full object-cover" />
+              <img src={product.images[0]} alt={altText} className="h-full w-full object-cover" />
             </div>
             {product.images.length > 1 && (
               <div className="flex gap-2">
-                {product.images.map((img, i) => (
+                {product.images.slice(0, 5).map((img, i) => (
                   <div key={i} className="h-20 w-20 overflow-hidden rounded-md border bg-muted">
-                    <img src={img} alt={`${product.name} ${i + 1}`} className="h-full w-full object-cover" />
+                    <img src={img} alt={`${product.name} imagem ${i + 1} material de construção em Manaus`} className="h-full w-full object-cover" />
                   </div>
                 ))}
               </div>
@@ -63,30 +63,36 @@ const ProductDetail = () => {
             <p className="mt-2 text-sm text-muted-foreground">{product.unit}</p>
 
             <div className="mt-6">
-              {product.oldPrice && (
-                <div className="flex items-center gap-2">
-                  <span className="text-sm text-muted-foreground line-through">R$ {product.oldPrice.toFixed(2).replace(".", ",")}</span>
-                  {discount > 0 && <span className="text-sm font-bold text-red-500">-{discount}%</span>}
-                </div>
-              )}
               <p className="text-3xl font-bold text-foreground">R$ {product.price.toFixed(2).replace(".", ",")}</p>
-              {product.installment && <p className="mt-1 text-sm text-muted-foreground">{product.installment}</p>}
             </div>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href={product.buyLink} target="_blank" rel="noopener noreferrer" className="flex-1">
-                <Button size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90 font-semibold">
-                  <ShoppingCart className="mr-2 h-5 w-5" /> Comprar Agora
-                </Button>
-              </a>
-              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                <Button size="lg" variant="outline" className="w-full border-green-600 text-green-600 hover:bg-green-50">
-                  <MessageCircle className="mr-2 h-5 w-5" /> WhatsApp
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex-1">
+                <Button size="lg" className="w-full bg-green-600 text-white hover:bg-green-700 font-semibold">
+                  <MessageCircle className="mr-2 h-5 w-5" /> Pedir no WhatsApp
                 </Button>
               </a>
             </div>
 
             <p className="mt-6 text-sm text-muted-foreground">{product.shortDescription}</p>
+
+            {/* Application & Benefits */}
+            {product.application && product.application.length > 0 && (
+              <div className="mt-4">
+                <h3 className="text-sm font-semibold text-foreground">Aplicação:</h3>
+                <ul className="mt-1 list-disc list-inside text-sm text-muted-foreground">
+                  {product.application.map((a) => <li key={a}>{a}</li>)}
+                </ul>
+              </div>
+            )}
+            {product.benefits && product.benefits.length > 0 && (
+              <div className="mt-4">
+                <h3 className="text-sm font-semibold text-foreground">Benefícios:</h3>
+                <ul className="mt-1 list-disc list-inside text-sm text-muted-foreground">
+                  {product.benefits.map((b) => <li key={b}>{b}</li>)}
+                </ul>
+              </div>
+            )}
 
             <div className="mt-8">
               <Accordion type="single" collapsible defaultValue="desc">
@@ -96,7 +102,7 @@ const ProductDetail = () => {
                 </AccordionItem>
                 {product.specs && (
                   <AccordionItem value="specs">
-                    <AccordionTrigger className="text-sm font-semibold">Especificações</AccordionTrigger>
+                    <AccordionTrigger className="text-sm font-semibold">Especificações Técnicas</AccordionTrigger>
                     <AccordionContent>
                       <div className="space-y-2">
                         {product.specs.map((s) => (
@@ -110,9 +116,9 @@ const ProductDetail = () => {
                   </AccordionItem>
                 )}
                 <AccordionItem value="delivery">
-                  <AccordionTrigger className="text-sm font-semibold">Entrega</AccordionTrigger>
+                  <AccordionTrigger className="text-sm font-semibold">Entrega em Manaus</AccordionTrigger>
                   <AccordionContent className="text-sm text-muted-foreground">
-                    Entregamos em toda a região. Prazo de 1 a 5 dias úteis conforme disponibilidade. Para grandes volumes, consulte condições especiais via WhatsApp.
+                    Entregamos em toda Manaus e região. Prazo de 1 a 5 dias úteis conforme disponibilidade. Para grandes volumes, consulte condições especiais via WhatsApp.
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
@@ -133,9 +139,9 @@ const ProductDetail = () => {
 
       {/* Mobile fixed CTA */}
       <div className="fixed bottom-0 left-0 right-0 z-40 border-t bg-card p-3 lg:hidden">
-        <a href={product.buyLink} target="_blank" rel="noopener noreferrer">
-          <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90 font-semibold">
-            <ShoppingCart className="mr-2 h-4 w-4" /> Comprar — R$ {product.price.toFixed(2).replace(".", ",")}
+        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+          <Button className="w-full bg-green-600 text-white hover:bg-green-700 font-semibold">
+            <MessageCircle className="mr-2 h-4 w-4" /> Pedir no WhatsApp — R$ {product.price.toFixed(2).replace(".", ",")}
           </Button>
         </a>
       </div>
