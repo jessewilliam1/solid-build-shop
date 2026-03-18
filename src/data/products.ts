@@ -464,7 +464,10 @@ export const products: Product[] = [
     shortDescription: "Caixa sifonada 10x12 cm Astra para instalações hidráulicas em Manaus.",
     fullDescription: "Caixa sifonada 10 x 12 cm da marca Astra. Produto essencial para instalações hidráulicas de banheiros e áreas de serviço em Manaus.",
     unit: "Unidade",
-    images: ["/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg"],
+    images: [
+      "https://astrasa.vteximg.com.br/arquivos/ids/212938-600-600/CS2_1.jpg",
+      "https://astrasa.vteximg.com.br/arquivos/ids/212939-600-600/CS2_2.jpg",
+    ],
     buyLink: whatsappLink("Caixa Sifonada 10 x 12 cm Astra"),
     featured: false,
     launch: false,
