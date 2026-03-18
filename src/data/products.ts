@@ -566,7 +566,9 @@ export const products: Product[] = [
     shortDescription: "Bolsa de vedação para saída de água 25 mm para instalações em Manaus.",
     fullDescription: "Bolsa de vedação para saída de água 25 mm. Essencial para vedação em instalações hidráulicas, evitando vazamentos em obras em Manaus.",
     unit: "Unidade",
-    images: ["/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg"],
+    images: [
+      "/placeholder.svg",
+    ],
     buyLink: whatsappLink("Bolsa de Vedação para Saída de Água 25 mm"),
     featured: false,
     launch: false,
