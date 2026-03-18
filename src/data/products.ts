@@ -422,7 +422,9 @@ export const products: Product[] = [
     shortDescription: "Assento sanitário tapa de inodoro Astra para banheiros em Manaus.",
     fullDescription: "Assento sanitário tapa de inodoro da marca Astra. Produto resistente e de fácil instalação para banheiros residenciais e comerciais em Manaus.",
     unit: "Unidade",
-    images: ["/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg"],
+    images: [
+      "https://astrasa.vteximg.com.br/arquivos/ids/311369-600-600/TAJAS.jpg",
+    ],
     buyLink: whatsappLink("Assento Sanitário Tapa de Inodoro Astra"),
     featured: false,
     launch: false,
