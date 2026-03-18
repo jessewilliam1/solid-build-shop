@@ -91,7 +91,12 @@ export const products: Product[] = [
     shortDescription: "Tomada 3 postos 20A Tramontina Aria para instalações elétricas em Manaus.",
     fullDescription: "Tomada 3 postos 20A da linha Tramontina Aria. Acabamento moderno e alta resistência para instalações elétricas em Manaus.",
     unit: "Unidade",
-    images: ["/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg"],
+    images: [
+      "https://assets.tramontina.com.br/upload/tramon/imagens/ELT/57241079PDM001G.jpg",
+      "https://assets.tramontina.com.br/upload/tramon/imagens/ELT/57241079IXM001G.jpg",
+      "https://assets.tramontina.com.br/upload/tramon/imagens/ELT/57241079IXM004G.jpg",
+      "https://assets.tramontina.com.br/upload/tramon/imagens/ELT/57241079PRM001G.jpg",
+    ],
     buyLink: whatsappLink("Tomada 3 Postos 20A Tramontina Aria"),
     featured: true,
     launch: false,
