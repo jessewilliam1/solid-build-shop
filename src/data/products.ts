@@ -289,7 +289,9 @@ export const products: Product[] = [
     shortDescription: "Plafon com soquete de porcelana resistente ao calor para instalações em Manaus.",
     fullDescription: "Plafon com soquete de porcelana resistente ao calor, ideal para instalação de lâmpadas em tetos de residências, áreas de serviço, garagens e comércios. Produto muito utilizado em obras e reformas em Manaus.",
     unit: "Unidade",
-    images: ["/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg"],
+    images: [
+      "https://assets.tramontina.com.br/upload/tramon/imagens/ELT/57499195PDM001G.jpg",
+    ],
     buyLink: whatsappLink("Plafon com Soquete de Porcelana"),
     featured: true,
     launch: false,
