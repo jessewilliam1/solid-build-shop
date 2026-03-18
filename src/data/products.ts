@@ -442,7 +442,11 @@ export const products: Product[] = [
     shortDescription: "Assento sanitário almofadado slim Astra, máximo conforto em Manaus.",
     fullDescription: "Assento sanitário almofadado slim da marca Astra. Conforto superior com design slim e material de alta qualidade para banheiros em Manaus.",
     unit: "Unidade",
-    images: ["/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg"],
+    images: [
+      "https://astrasa.vteximg.com.br/arquivos/ids/311369-600-600/TAJAS.jpg",
+      "https://astrasa.vteximg.com.br/arquivos/ids/311370-600-600/5.jpg",
+      "https://astrasa.vteximg.com.br/arquivos/ids/311371-600-600/2.jpg",
+    ],
     buyLink: whatsappLink("Assento Sanitário Almofadado Slim Astra"),
     featured: false,
     launch: false,
