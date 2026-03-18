@@ -266,7 +266,10 @@ export const products: Product[] = [
     shortDescription: "Interruptor triplo 6A Tramontina Aria para instalações em Manaus.",
     fullDescription: "Interruptor triplo 6A da linha Tramontina Aria. Ideal para ambientes com três pontos de iluminação em Manaus.",
     unit: "Unidade",
-    images: ["/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg"],
+    images: [
+      "https://assets.tramontina.com.br/upload/tramon/imagens/ELT/57241070PDM001G.jpg",
+      "https://assets.tramontina.com.br/upload/tramon/imagens/ELT/57241070PRM001G.jpg",
+    ],
     buyLink: whatsappLink("Interruptor Triplo 6A Tramontina Aria"),
     featured: false,
     launch: false,
