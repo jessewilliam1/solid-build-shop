@@ -546,7 +546,9 @@ export const products: Product[] = [
     shortDescription: "Cantoneira de canto para acabamento em obras e reformas em Manaus.",
     fullDescription: "Cantoneira de canto para acabamento em instalações hidráulicas e reformas. Produto resistente e prático para obras em Manaus.",
     unit: "Unidade",
-    images: ["/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg"],
+    images: [
+      "/placeholder.svg",
+    ],
     buyLink: whatsappLink("Cantoneira de Canto"),
     featured: false,
     launch: false,
