@@ -378,7 +378,9 @@ export const products: Product[] = [
     shortDescription: "Sifão sanfonado universal Astra para pias e lavatórios em Manaus.",
     fullDescription: "Sifão sanfonado universal da marca Astra. Produto versátil de fácil instalação para pias e lavatórios em obras e reformas em Manaus.",
     unit: "Unidade",
-    images: ["/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg"],
+    images: [
+      "https://astrasa.vteximg.com.br/arquivos/ids/235912-600-600/SDU2_1.jpg",
+    ],
     buyLink: whatsappLink("Sifão Sanfonado Universal Astra"),
     featured: false,
     launch: false,
