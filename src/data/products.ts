@@ -241,7 +241,12 @@ export const products: Product[] = [
     shortDescription: "Interruptor duplo 6A Tramontina Aria para instalações em Manaus.",
     fullDescription: "Interruptor duplo 6A da linha Tramontina Aria. Ideal para ambientes com dois pontos de iluminação em Manaus.",
     unit: "Unidade",
-    images: ["/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg"],
+    images: [
+      "https://assets.tramontina.com.br/upload/tramon/imagens/ELT/57241040PDM001G.jpg",
+      "https://assets.tramontina.com.br/upload/tramon/imagens/ELT/57241040IXM001G.jpg",
+      "https://assets.tramontina.com.br/upload/tramon/imagens/ELT/57241040IXM002G.jpg",
+      "https://assets.tramontina.com.br/upload/tramon/imagens/ELT/57241040PRM001G.jpg",
+    ],
     buyLink: whatsappLink("Interruptor Duplo 6A Tramontina Aria"),
     featured: false,
     launch: false,
