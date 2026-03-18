@@ -357,7 +357,9 @@ export const products: Product[] = [
     shortDescription: "Sifão sanfonado super 1,5 m Astra para instalações hidráulicas em Manaus.",
     fullDescription: "Sifão sanfonado super com 1,5 m de comprimento da marca Astra. Ideal para instalações com distância maior entre a pia e o ralo em Manaus.",
     unit: "Unidade",
-    images: ["/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg"],
+    images: [
+      "https://astrasa.vteximg.com.br/arquivos/ids/235912-600-600/SDU2_1.jpg",
+    ],
     buyLink: whatsappLink("Sifão Sanfonado Super 1,5 m Astra"),
     featured: false,
     launch: false,
