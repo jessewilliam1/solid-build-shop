@@ -191,7 +191,11 @@ export const products: Product[] = [
     shortDescription: "1 interruptor + 2 tomadas 20A Tramontina Aria para obras em Manaus.",
     fullDescription: "Conjunto com 1 interruptor simples + 2 tomadas 20A da linha Tramontina Aria. Praticidade e segurança para instalações em Manaus.",
     unit: "Unidade",
-    images: ["/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg", "/placeholder.svg"],
+    images: [
+      "https://assets.tramontina.com.br/upload/tramon/imagens/ELT/57241064PDM001G.jpg",
+      "https://assets.tramontina.com.br/upload/tramon/imagens/ELT/57241064IXM002G.jpg",
+      "https://assets.tramontina.com.br/upload/tramon/imagens/ELT/57241064IXM003G.jpg",
+    ],
     buyLink: whatsappLink("1 Interruptor + 2 Tomadas 20A Tramontina Aria"),
     featured: false,
     launch: false,
