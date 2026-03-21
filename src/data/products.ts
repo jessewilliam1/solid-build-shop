@@ -321,7 +321,8 @@ export const products: Product[] = [
     fullDescription: "Válvula para lavatório Astra 7/8 ideal para instalação em pias e lavatórios. Produto resistente, de fácil instalação e muito utilizado em obras e reformas em Manaus.",
     unit: "Unidade",
     images: [
-      "https://astrasa.vteximg.com.br/arquivos/ids/212938-600-600/CS2_1.jpg",
+      "https://astrasa.vteximg.com.br/arquivos/ids/210702-600-600/VL3S_1.jpg",
+      "https://astrasa.vteximg.com.br/arquivos/ids/210703-600-600/VL3S_2.jpg",
     ],
     buyLink: whatsappLink("Válvula para Lavatório 7/8 Astra"),
     featured: true,
