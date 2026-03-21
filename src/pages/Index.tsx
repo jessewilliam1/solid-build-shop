@@ -181,6 +181,7 @@ const Index = () => {
         subtitle="Material de construção de qualidade no Novo Aleixo. Peça pelo WhatsApp!"
         buttonText="Ver Todos os Produtos"
         buttonLink="/produtos"
+        backgroundImage={bannerFinal}
       />
     </Layout>
   );
