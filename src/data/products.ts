@@ -566,7 +566,8 @@ export const products: Product[] = [
     fullDescription: "Cantoneira de canto para acabamento em instalações hidráulicas e reformas. Produto resistente e prático para obras em Manaus.",
     unit: "Unidade",
     images: [
-      "/placeholder.svg",
+      "https://astrasa.vteximg.com.br/arquivos/ids/308268-600-600/KANT2-ARGTRC_1.jpg",
+      "https://astrasa.vteximg.com.br/arquivos/ids/308269-600-600/KANT2-ARGTRC_2.jpg",
     ],
     buyLink: whatsappLink("Cantoneira de Canto"),
     featured: false,
