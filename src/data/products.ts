@@ -545,7 +545,8 @@ export const products: Product[] = [
     fullDescription: "Ralo sifonado 10 x 10 x 7 cm com saída lateral. Produto resistente para instalações hidráulicas em banheiros e áreas molhadas em Manaus.",
     unit: "Unidade",
     images: [
-      "https://astrasa.vteximg.com.br/arquivos/ids/212938-600-600/CS2_1.jpg",
+      "https://astrasa.vteximg.com.br/arquivos/ids/185804-600-600/R4_1.jpg",
+      "https://astrasa.vteximg.com.br/arquivos/ids/185805-600-600/R4_2.jpg",
     ],
     buyLink: whatsappLink("Ralo Sifonado 10 x 10 x 7 cm Saída Lateral"),
     featured: false,
