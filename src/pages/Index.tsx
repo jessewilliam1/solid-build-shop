@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
 import { ShieldCheck, Truck, BadgeDollarSign, Headset, ArrowRight, Zap, Droplets } from "lucide-react";
+import bannerHero from "@/assets/banner-hero.jpg";
+import bannerCampaign from "@/assets/banner-cta-campaign.jpg";
+import bannerFinal from "@/assets/banner-cta-final.jpg";
 import Layout from "@/components/Layout";
 import ProductCard from "@/components/ProductCard";
 import TestimonialCard from "@/components/TestimonialCard";
@@ -26,8 +29,10 @@ const Index = () => {
   return (
     <Layout>
       {/* Hero Banner */}
-      <section className="relative bg-primary py-20 md:py-28">
-        <div className="container mx-auto px-4">
+      <section className="relative bg-primary py-20 md:py-28 overflow-hidden">
+        <img src={bannerHero} alt="Loja de material de construção em Manaus" className="absolute inset-0 w-full h-full object-cover opacity-30" />
+        <div className="absolute inset-0 bg-primary/60" />
+        <div className="relative z-10 container mx-auto px-4">
           <div className="max-w-2xl">
             <h1 className="text-3xl font-black leading-tight text-primary-foreground md:text-5xl" style={{ fontFamily: 'Montserrat, sans-serif' }}>
               Material de Construção em Manaus com Qualidade e Confiança
@@ -120,6 +125,7 @@ const Index = () => {
         buttonText="Ver Todos os Produtos"
         buttonLink="/produtos"
         variant="primary"
+        backgroundImage={bannerCampaign}
       />
 
       {/* Trust Block */}
@@ -175,6 +181,7 @@ const Index = () => {
         subtitle="Material de construção de qualidade no Novo Aleixo. Peça pelo WhatsApp!"
         buttonText="Ver Todos os Produtos"
         buttonLink="/produtos"
+        backgroundImage={bannerFinal}
       />
     </Layout>
   );
