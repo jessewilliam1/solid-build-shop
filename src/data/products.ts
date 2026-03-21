@@ -366,7 +366,9 @@ export const products: Product[] = [
     fullDescription: "Sifão sanfonado super com 1,5 m de comprimento da marca Astra. Ideal para instalações com distância maior entre a pia e o ralo em Manaus.",
     unit: "Unidade",
     images: [
-      "https://astrasa.vteximg.com.br/arquivos/ids/235912-600-600/SDU2_1.jpg",
+      "https://astrasa.vteximg.com.br/arquivos/ids/235935-600-600/SSUS_1.jpg",
+      "https://astrasa.vteximg.com.br/arquivos/ids/235936-600-600/SSUS_2.jpg",
+      "https://astrasa.vteximg.com.br/arquivos/ids/235937-600-600/SSUS_G1.jpg",
     ],
     buyLink: whatsappLink("Sifão Sanfonado Super 1,5 m Astra"),
     featured: false,
