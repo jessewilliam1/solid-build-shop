@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
 import { ShieldCheck, Truck, BadgeDollarSign, Headset, ArrowRight, Zap, Droplets } from "lucide-react";
+import bannerHero from "@/assets/banner-hero.jpg";
+import bannerCampaign from "@/assets/banner-cta-campaign.jpg";
+import bannerFinal from "@/assets/banner-cta-final.jpg";
 import Layout from "@/components/Layout";
 import ProductCard from "@/components/ProductCard";
 import TestimonialCard from "@/components/TestimonialCard";
