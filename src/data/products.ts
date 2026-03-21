@@ -345,7 +345,7 @@ export const products: Product[] = [
     fullDescription: "Sifão sanfonado duplo universal da marca Astra. Ideal para cubas duplas e lavatórios. Fácil instalação e alta durabilidade para obras em Manaus.",
     unit: "Unidade",
     images: [
-      "https://astrasa.vteximg.com.br/arquivos/ids/235912-600-600/SDU2_1.jpg",
+      "https://astrasa.vteximg.com.br/arquivos/ids/235959-600-600/SDU_1.jpg",
     ],
     buyLink: whatsappLink("Sifão Sanfonado Duplo Universal Astra"),
     featured: true,
