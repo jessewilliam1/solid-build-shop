@@ -6,6 +6,7 @@ import { products } from "@/data/products";
 import { categories } from "@/data/categories";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
+import bannerProducts from "@/assets/banner-products.jpg";
 
 const brands = [...new Set(products.map((p) => p.brand))];
 
