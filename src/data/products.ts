@@ -411,8 +411,9 @@ export const products: Product[] = [
     fullDescription: "Assento sanitário tradicional slim da marca Astra. Design moderno e compacto, com material resistente e fácil higienização para banheiros em Manaus.",
     unit: "Unidade",
     images: [
-      "https://astrasa.vteximg.com.br/arquivos/ids/311369-600-600/TAJAS.jpg",
-      "https://astrasa.vteximg.com.br/arquivos/ids/311370-600-600/5.jpg",
+      "https://astrasa.vteximg.com.br/arquivos/ids/311376-600-600/TAJAS-BR1_1.jpg",
+      "https://astrasa.vteximg.com.br/arquivos/ids/311377-600-600/TAJAS-BR1_2.jpg",
+      "https://astrasa.vteximg.com.br/arquivos/ids/311374-600-600/TAJAS-BR1_G1.jpg",
       "https://astrasa.vteximg.com.br/arquivos/ids/311371-600-600/2.jpg",
       "https://astrasa.vteximg.com.br/arquivos/ids/311372-600-600/3.jpg",
     ],
