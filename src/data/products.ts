@@ -437,6 +437,8 @@ export const products: Product[] = [
     unit: "Unidade",
     images: [
       "https://astrasa.vteximg.com.br/arquivos/ids/311369-600-600/TAJAS.jpg",
+      "https://astrasa.vteximg.com.br/arquivos/ids/311370-600-600/5.jpg",
+      "https://astrasa.vteximg.com.br/arquivos/ids/311375-600-600/6.jpg",
     ],
     buyLink: whatsappLink("Assento Sanitário Tapa de Inodoro Astra"),
     featured: false,
