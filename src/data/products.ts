@@ -523,7 +523,8 @@ export const products: Product[] = [
     fullDescription: "Ralo sifonado com saída vertical para tubo de 40 mm. Ideal para banheiros, áreas de serviço e áreas externas em Manaus.",
     unit: "Unidade",
     images: [
-      "https://astrasa.vteximg.com.br/arquivos/ids/212938-600-600/CS2_1.jpg",
+      "https://astrasa.vteximg.com.br/arquivos/ids/185804-600-600/R4_1.jpg",
+      "https://astrasa.vteximg.com.br/arquivos/ids/185805-600-600/R4_2.jpg",
     ],
     buyLink: whatsappLink("Ralo Sifonado Saída Vertical para Tubo 40 mm"),
     featured: false,
