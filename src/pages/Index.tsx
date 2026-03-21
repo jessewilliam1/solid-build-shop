@@ -125,6 +125,7 @@ const Index = () => {
         buttonText="Ver Todos os Produtos"
         buttonLink="/produtos"
         variant="primary"
+        backgroundImage={bannerCampaign}
       />
 
       {/* Trust Block */}
