@@ -502,7 +502,8 @@ export const products: Product[] = [
     fullDescription: "Caixa sifonada 15 x 15 cm da marca Astra. Ideal para pontos de esgoto em banheiros e áreas externas em Manaus.",
     unit: "Unidade",
     images: [
-      "https://astrasa.vteximg.com.br/arquivos/ids/212938-600-600/CS2_1.jpg",
+      "https://astrasa.vteximg.com.br/arquivos/ids/212965-600-600/CS5_1.jpg",
+      "https://astrasa.vteximg.com.br/arquivos/ids/212966-600-600/CS5_2.jpg",
     ],
     buyLink: whatsappLink("Caixa Sifonada 15 x 15 cm Astra"),
     featured: false,
