@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Search } from "lucide-react";
 import { storeConfig } from "@/data/store";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/logo-rei-do-lar.png";
+import logo from "@/assets/logo-rei-do-lar-clean.png";
 
 const navLinks = [
   { label: "Início", path: "/" },

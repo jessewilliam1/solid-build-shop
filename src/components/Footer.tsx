@@ -2,16 +2,8 @@ import { Link } from "react-router-dom";
 import { Instagram, Facebook, Mail, Phone, MapPin, ExternalLink } from "lucide-react";
 import { storeConfig } from "@/data/store";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/logo-rei-do-lar.png";
-
-const cardBrands = [
-  { name: "Visa", color: "#1A1F71", text: "VISA" },
-  { name: "Mastercard", color: "#EB001B", text: "MC" },
-  { name: "Elo", color: "#000000", text: "ELO" },
-  { name: "Hipercard", color: "#822124", text: "HIPER" },
-  { name: "American Express", color: "#006FCF", text: "AMEX" },
-  { name: "PIX", color: "#32BCAD", text: "PIX" },
-];
+import logo from "@/assets/logo-rei-do-lar-clean.png";
+import paymentMethods from "@/assets/payment-methods.png";
 
 const Footer = () => {
   return (
@@ -91,7 +83,7 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Políticas + Pagamento */}
+          {/* Políticas */}
           <div>
             <h4 className="mb-4 text-sm font-bold uppercase tracking-wider">Políticas</h4>
             <ul className="space-y-2 text-sm text-primary-foreground/70">
@@ -99,28 +91,28 @@ const Footer = () => {
               <li><span className="cursor-pointer hover:text-primary-foreground transition-colors">Política de Privacidade</span></li>
               <li><span className="cursor-pointer hover:text-primary-foreground transition-colors">Termos de Uso</span></li>
             </ul>
+          </div>
+        </div>
 
-            <h4 className="mt-6 mb-3 text-sm font-bold uppercase tracking-wider">Formas de Pagamento</h4>
-            <div className="flex flex-wrap gap-2">
-              {cardBrands.map((card) => (
-                <div
-                  key={card.name}
-                  className="flex h-8 items-center justify-center rounded bg-primary-foreground/10 px-2.5 text-[10px] font-bold tracking-wide"
-                  title={card.name}
-                  style={{ minWidth: "3rem" }}
-                >
-                  {card.text}
-                </div>
-              ))}
-            </div>
+        {/* Formas de Pagamento - centralizado */}
+        <div className="mt-10 border-t border-primary-foreground/10 pt-8">
+          <div className="text-center">
+            <h4 className="mb-4 text-sm font-bold uppercase tracking-wider">Formas de Pagamento</h4>
+            <img
+              src={paymentMethods}
+              alt="Aceitamos Visa, Mastercard, Elo, Hipercard, American Express e PIX"
+              className="mx-auto h-10 w-auto sm:h-12"
+              loading="lazy"
+            />
             <p className="mt-2 text-xs text-primary-foreground/50">
-              Aceitamos todos os cartões de crédito
+              Aceitamos todos os cartões de crédito, PIX e dinheiro
             </p>
           </div>
         </div>
 
-        {/* Google Maps embed link */}
-        <div className="mt-10 border-t border-primary-foreground/10 pt-8">
+        {/* Google Maps */}
+        <div className="mt-8 border-t border-primary-foreground/10 pt-8">
+          <h4 className="mb-4 text-center text-sm font-bold uppercase tracking-wider">Nossa Localização</h4>
           <div className="overflow-hidden rounded-lg">
             <iframe
               title="Localização Rei do Lar – Materiais de Construção em Manaus"
