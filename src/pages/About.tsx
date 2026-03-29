@@ -1,6 +1,6 @@
 import Layout from "@/components/Layout";
 import { storeConfig } from "@/data/store";
-import logo from "@/assets/logo-rei-do-lar.png";
+import logo from "@/assets/logo-rei-do-lar-clean.png";
 
 const About = () => (
   <Layout>
