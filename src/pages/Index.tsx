@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ShieldCheck, Truck, BadgeDollarSign, Headset, ArrowRight, Zap, Droplets } from "lucide-react";
+import { ShieldCheck, Truck, BadgeDollarSign, Headset, ArrowRight, Zap, Droplets, Hammer, Wrench, Package } from "lucide-react";
 import bannerHero from "@/assets/banner-hero.jpg";
 import bannerCampaign from "@/assets/banner-cta-campaign.jpg";
 import bannerFinal from "@/assets/banner-cta-final.jpg";
@@ -16,6 +16,9 @@ import { products } from "@/data/products";
 const iconMap: Record<string, React.ReactNode> = {
   Zap: <Zap className="h-8 w-8" />,
   Droplets: <Droplets className="h-8 w-8" />,
+  Hammer: <Hammer className="h-8 w-8" />,
+  Wrench: <Wrench className="h-8 w-8" />,
+  Package: <Package className="h-8 w-8" />,
   ShieldCheck: <ShieldCheck className="h-8 w-8" />,
   Truck: <Truck className="h-8 w-8" />,
   BadgeDollarSign: <BadgeDollarSign className="h-8 w-8" />,
@@ -67,7 +70,7 @@ const Index = () => {
           <h2 className="mb-8 text-center text-2xl font-bold text-foreground" style={{ fontFamily: 'Montserrat, sans-serif' }}>
             Categorias
           </h2>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-2 lg:grid-cols-2 max-w-md mx-auto">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 max-w-3xl mx-auto">
             {categories.map((cat) => (
               <Link
                 key={cat.id}

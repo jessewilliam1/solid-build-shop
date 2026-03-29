@@ -1,5 +1,5 @@
 export const storeConfig = {
-  name: "[NOME_DA_LOJA]",
+  name: "Rei do Lar",
   slogan: "Materiais de construção com qualidade e confiança em Manaus",
   description: "Tudo para sua obra em um só lugar. Qualidade, preço justo e atendimento especializado em Manaus – Amazonas.",
   logo: "/placeholder.svg",
@@ -7,14 +7,15 @@ export const storeConfig = {
     whatsapp: "5592984016523",
     whatsappDisplay: "(92) 98401-6523",
     phone: "(92) 98401-6523",
-    email: "contato@nomeloja.com.br",
+    email: "contato@reidolar.com.br",
     address: "Av. João Câmara, Nº 642 – Novo Aleixo, Manaus – AM, CEP 69098-165",
   },
   social: {
-    instagram: "https://instagram.com/nomeloja",
-    facebook: "https://facebook.com/nomeloja",
+    instagram: "https://instagram.com/reidolar",
+    facebook: "https://facebook.com/reidolar",
   },
   whatsappMessage: "Olá, vim pelo site e tenho interesse neste produto.",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Av+João+Câmara+642+Novo+Aleixo+Manaus+AM",
 };
 
 export const benefits = [
@@ -43,31 +44,31 @@ export const benefits = [
 export const testimonials = [
   {
     id: 1,
-    name: "Carlos Silva",
+    name: "Lúcio Flávio (PQD)",
     city: "Manaus, AM",
-    text: "Entrega rápida e material de excelente qualidade. Recomendo para qualquer obra em Manaus!",
+    text: "O melhor do Novo Aleixo. Atendimento Excelente. Preços acessíveis e ainda tem um cafezinho!",
     rating: 5,
   },
   {
     id: 2,
-    name: "Maria Oliveira",
+    name: "Gizelia Memória",
     city: "Manaus, AM",
-    text: "Preços justos e atendimento nota 10. Encontrei tudo que precisava para minha reforma.",
+    text: "Muito bom atendimento e o mais importante de tudo; preço baixo e produtos de ótima qualidade.",
     rating: 5,
   },
   {
     id: 3,
-    name: "João Santos",
+    name: "João Victor",
     city: "Manaus, AM",
-    text: "Sou pedreiro e compro sempre aqui. Material de primeira e nunca tive problema.",
+    text: "Ótimos produtos, muita variedade de material, atendimento excelente.",
     rating: 5,
   },
   {
     id: 4,
-    name: "Ana Costa",
+    name: "Miqueias Vale",
     city: "Manaus, AM",
-    text: "Reforma completa da minha casa, tudo comprado aqui. Ótima experiência!",
-    rating: 4,
+    text: "Ótimo lugar para fazer suas compras de material de construção.",
+    rating: 5,
   },
 ];
 
@@ -98,7 +99,7 @@ export const faqItems = [
   {
     category: "Pagamento",
     questions: [
-      { q: "Quais formas de pagamento?", a: "Aceitamos PIX, dinheiro e transferência. Consulte condições especiais via WhatsApp." },
+      { q: "Quais formas de pagamento?", a: "Aceitamos todos os cartões de crédito (Visa, Mastercard, Elo, Hipercard, American Express), PIX, dinheiro e transferência." },
       { q: "Tem desconto no PIX?", a: "Sim! Pagamentos via PIX possuem desconto especial. Consulte pelo WhatsApp." },
     ],
   },

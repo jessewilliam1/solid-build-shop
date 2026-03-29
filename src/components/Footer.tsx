@@ -1,7 +1,17 @@
 import { Link } from "react-router-dom";
-import { Instagram, Facebook, Mail, Phone, MapPin } from "lucide-react";
+import { Instagram, Facebook, Mail, Phone, MapPin, ExternalLink } from "lucide-react";
 import { storeConfig } from "@/data/store";
 import { Button } from "@/components/ui/button";
+import logo from "@/assets/logo-rei-do-lar.png";
+
+const cardBrands = [
+  { name: "Visa", color: "#1A1F71", text: "VISA" },
+  { name: "Mastercard", color: "#EB001B", text: "MC" },
+  { name: "Elo", color: "#000000", text: "ELO" },
+  { name: "Hipercard", color: "#822124", text: "HIPER" },
+  { name: "American Express", color: "#006FCF", text: "AMEX" },
+  { name: "PIX", color: "#32BCAD", text: "PIX" },
+];
 
 const Footer = () => {
   return (
@@ -10,7 +20,7 @@ const Footer = () => {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div>
-            <h3 className="mb-4 text-lg font-bold" style={{ fontFamily: 'Montserrat, sans-serif' }}>{storeConfig.name}</h3>
+            <img src={logo} alt="Rei do Lar – Materiais de Construção" className="h-20 w-auto mb-4" />
             <p className="text-sm text-primary-foreground/70">{storeConfig.description}</p>
             <div className="mt-4 flex gap-3">
               <a href={storeConfig.social.instagram} target="_blank" rel="noopener noreferrer" className="rounded-full bg-primary-foreground/10 p-2 hover:bg-primary-foreground/20 transition-colors">
@@ -45,9 +55,19 @@ const Footer = () => {
           <div>
             <h4 className="mb-4 text-sm font-bold uppercase tracking-wider">Endereço</h4>
             <ul className="space-y-3 text-sm text-primary-foreground/70">
-              <li className="flex items-start gap-2">
-                <MapPin className="h-4 w-4 shrink-0 mt-0.5" />
-                <span>Av. João Câmara, Nº 642<br />Novo Aleixo<br />Manaus – AM<br />CEP 69098-165</span>
+              <li>
+                <a
+                  href={storeConfig.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-2 hover:text-primary-foreground transition-colors group"
+                >
+                  <MapPin className="h-4 w-4 shrink-0 mt-0.5" />
+                  <span>
+                    Av. João Câmara, Nº 642<br />Novo Aleixo<br />Manaus – AM<br />CEP 69098-165
+                  </span>
+                  <ExternalLink className="h-3 w-3 shrink-0 mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity" />
+                </a>
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4 shrink-0" />
@@ -71,7 +91,7 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Políticas */}
+          {/* Políticas + Pagamento */}
           <div>
             <h4 className="mb-4 text-sm font-bold uppercase tracking-wider">Políticas</h4>
             <ul className="space-y-2 text-sm text-primary-foreground/70">
@@ -79,11 +99,45 @@ const Footer = () => {
               <li><span className="cursor-pointer hover:text-primary-foreground transition-colors">Política de Privacidade</span></li>
               <li><span className="cursor-pointer hover:text-primary-foreground transition-colors">Termos de Uso</span></li>
             </ul>
+
+            <h4 className="mt-6 mb-3 text-sm font-bold uppercase tracking-wider">Formas de Pagamento</h4>
+            <div className="flex flex-wrap gap-2">
+              {cardBrands.map((card) => (
+                <div
+                  key={card.name}
+                  className="flex h-8 items-center justify-center rounded bg-primary-foreground/10 px-2.5 text-[10px] font-bold tracking-wide"
+                  title={card.name}
+                  style={{ minWidth: "3rem" }}
+                >
+                  {card.text}
+                </div>
+              ))}
+            </div>
+            <p className="mt-2 text-xs text-primary-foreground/50">
+              Aceitamos todos os cartões de crédito
+            </p>
+          </div>
+        </div>
+
+        {/* Google Maps embed link */}
+        <div className="mt-10 border-t border-primary-foreground/10 pt-8">
+          <div className="overflow-hidden rounded-lg">
+            <iframe
+              title="Localização Rei do Lar – Materiais de Construção em Manaus"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3984.0!2d-59.9553!3d-3.0346!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zM8KwMDInMDQuNiJTIDU5wrA1NycxOS4xIlc!5e0!3m2!1spt-BR!2sbr!4v1700000000000"
+              width="100%"
+              height="200"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="w-full"
+            />
           </div>
         </div>
 
         {/* Newsletter */}
-        <div className="mt-10 border-t border-primary-foreground/10 pt-8">
+        <div className="mt-8 border-t border-primary-foreground/10 pt-8">
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
             <div>
               <h4 className="text-sm font-bold">Receba nossas ofertas</h4>
@@ -102,7 +156,7 @@ const Footer = () => {
 
         {/* Copyright */}
         <div className="mt-8 border-t border-primary-foreground/10 pt-6 text-center text-xs text-primary-foreground/50">
-          © {new Date().getFullYear()} {storeConfig.name}. Todos os direitos reservados. | Material de construção em Manaus – AM
+          © {new Date().getFullYear()} {storeConfig.name} – Materiais de Construção. Todos os direitos reservados. | Material de construção em Manaus – AM
         </div>
       </div>
     </footer>

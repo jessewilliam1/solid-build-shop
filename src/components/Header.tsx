@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Search } from "lucide-react";
 import { storeConfig } from "@/data/store";
 import { Button } from "@/components/ui/button";
+import logo from "@/assets/logo-rei-do-lar.png";
 
 const navLinks = [
   { label: "Início", path: "/" },
@@ -21,15 +22,10 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 bg-primary text-primary-foreground shadow-lg">
-      <div className="container mx-auto flex items-center justify-between px-4 py-3 lg:py-4">
+      <div className="container mx-auto flex items-center justify-between px-4 py-2 lg:py-3">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2">
-          <div className="flex h-10 w-10 items-center justify-center rounded-md bg-accent font-heading text-lg font-bold text-accent-foreground">
-            MC
-          </div>
-          <span className="text-lg font-bold tracking-tight lg:text-xl" style={{ fontFamily: 'Montserrat, sans-serif' }}>
-            {storeConfig.name}
-          </span>
+          <img src={logo} alt="Rei do Lar – Materiais de Construção em Manaus" className="h-12 w-auto lg:h-14" />
         </Link>
 
         {/* Desktop Nav */}
