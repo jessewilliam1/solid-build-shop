@@ -94,48 +94,45 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Formas de Pagamento - centralizado */}
+        {/* Formas de Pagamento + Avaliação Google */}
         <div className="mt-10 border-t border-primary-foreground/10 pt-8">
-          <div className="text-center">
-            <h4 className="mb-4 text-sm font-bold uppercase tracking-wider">Formas de Pagamento</h4>
-            <img
-              src={paymentMethods}
-              alt="Aceitamos Visa, Mastercard, Elo, Hipercard, American Express e PIX"
-              className="mx-auto h-16 w-auto sm:h-20"
-              loading="lazy"
-            />
-            <p className="mt-2 text-xs text-primary-foreground/50">
-              Aceitamos todos os cartões de crédito, PIX e dinheiro
-            </p>
-          </div>
-        </div>
-
-        {/* Avaliação Google */}
-        <div className="mt-8 border-t border-primary-foreground/10 pt-8">
-          <a
-            href="https://www.google.com/maps/place/Rei+do+Lar"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex flex-col items-center gap-2 group"
-          >
-            <div className="flex items-center gap-2">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-16">
+            {/* Pagamento */}
+            <div className="text-center">
+              <h4 className="mb-4 text-sm font-bold uppercase tracking-wider">Formas de Pagamento</h4>
               <img
-                src="https://www.google.com/favicon.ico"
-                alt="Google"
-                className="h-5 w-5"
+                src={paymentMethods}
+                alt="Aceitamos Visa, Mastercard, Elo, Hipercard, American Express e PIX"
+                className="mx-auto h-16 w-auto sm:h-20"
+                loading="lazy"
               />
-              <span className="text-sm font-semibold">Avaliação no Google</span>
+              <p className="mt-2 text-xs text-primary-foreground/50">
+                Aceitamos todos os cartões de crédito, PIX e dinheiro
+              </p>
             </div>
-            <div className="flex items-center gap-1">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
-              ))}
-              <span className="ml-2 text-sm font-bold">5.0</span>
-            </div>
-            <p className="text-xs text-primary-foreground/60 group-hover:text-primary-foreground transition-colors">
-              ⭐ Somos 5 estrelas no Google Meu Negócio!
-            </p>
-          </a>
+
+            {/* Avaliação Google */}
+            <a
+              href="https://www.google.com/maps/place/Rei+do+Lar"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-col items-center gap-2 group text-center"
+            >
+              <div className="flex items-center gap-2">
+                <img src="https://www.google.com/favicon.ico" alt="Google" className="h-5 w-5" />
+                <span className="text-sm font-semibold">Avaliação no Google</span>
+              </div>
+              <div className="flex items-center gap-1">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
+                ))}
+                <span className="ml-2 text-sm font-bold">5.0</span>
+              </div>
+              <p className="text-xs text-primary-foreground/60 group-hover:text-primary-foreground transition-colors">
+                ⭐ Somos 5 estrelas no Google Meu Negócio!
+              </p>
+            </a>
+          </div>
         </div>
 
         {/* Google Maps */}
