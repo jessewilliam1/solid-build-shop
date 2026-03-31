@@ -32,34 +32,25 @@ const Index = () => {
   return (
     <Layout>
       {/* Hero Banner */}
-      <section className="relative bg-primary py-20 md:py-28 overflow-hidden">
-        <img src={bannerHero} alt="Loja de material de construção em Manaus" className="absolute inset-0 w-full h-full object-cover opacity-30" />
-        <div className="absolute inset-0 bg-primary/60" />
-        <div className="relative z-10 container mx-auto px-4">
-          <div className="max-w-2xl">
-            <h1 className="text-3xl font-black leading-tight text-primary-foreground md:text-5xl" style={{ fontFamily: 'Montserrat, sans-serif' }}>
-              Material de Construção em Manaus com Qualidade e Confiança
-            </h1>
-            <p className="mt-4 text-lg text-primary-foreground/80">
-              Material elétrico e hidráulico das melhores marcas. Tramontina, Astra e mais. Atendimento rápido pelo WhatsApp.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/produtos">
-                <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 font-semibold">
-                  Ver Produtos
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              </Link>
-              <a
-                href={`https://wa.me/${storeConfig.contact.whatsapp}?text=${encodeURIComponent(storeConfig.whatsappMessage)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Button size="lg" className="bg-green-600 text-white hover:bg-green-700">
-                  Fale no WhatsApp
-                </Button>
-              </a>
-            </div>
+      <section className="relative overflow-hidden">
+        <img src={bannerHero} alt="Ferramentas com preço baixo - Rei do Lar" className="w-full h-auto block" />
+        <div className="absolute inset-0 flex items-end justify-center pb-6 md:pb-10">
+          <div className="flex flex-wrap gap-3 justify-center">
+            <Link to="/produtos">
+              <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 font-semibold shadow-lg">
+                Ver Produtos
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
+            <a
+              href={`https://wa.me/${storeConfig.contact.whatsapp}?text=${encodeURIComponent(storeConfig.whatsappMessage)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Button size="lg" className="bg-green-600 text-white hover:bg-green-700 shadow-lg">
+                Fale no WhatsApp
+              </Button>
+            </a>
           </div>
         </div>
       </section>
