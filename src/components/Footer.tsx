@@ -101,7 +101,7 @@ const Footer = () => {
             <img
               src={paymentMethods}
               alt="Aceitamos Visa, Mastercard, Elo, Hipercard, American Express e PIX"
-              className="mx-auto h-10 w-auto sm:h-12"
+              className="mx-auto h-16 w-auto sm:h-20"
               loading="lazy"
             />
             <p className="mt-2 text-xs text-primary-foreground/50">
