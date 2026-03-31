@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Instagram, Facebook, Mail, Phone, MapPin, ExternalLink } from "lucide-react";
+import { Instagram, Facebook, Mail, Phone, MapPin, ExternalLink, Star } from "lucide-react";
 import { storeConfig } from "@/data/store";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo-rei-do-lar-clean.png";
@@ -108,6 +108,34 @@ const Footer = () => {
               Aceitamos todos os cartões de crédito, PIX e dinheiro
             </p>
           </div>
+        </div>
+
+        {/* Avaliação Google */}
+        <div className="mt-8 border-t border-primary-foreground/10 pt-8">
+          <a
+            href="https://www.google.com/maps/place/Rei+do+Lar"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex flex-col items-center gap-2 group"
+          >
+            <div className="flex items-center gap-2">
+              <img
+                src="https://www.google.com/favicon.ico"
+                alt="Google"
+                className="h-5 w-5"
+              />
+              <span className="text-sm font-semibold">Avaliação no Google</span>
+            </div>
+            <div className="flex items-center gap-1">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
+              ))}
+              <span className="ml-2 text-sm font-bold">5.0</span>
+            </div>
+            <p className="text-xs text-primary-foreground/60 group-hover:text-primary-foreground transition-colors">
+              ⭐ Somos 5 estrelas no Google Meu Negócio!
+            </p>
+          </a>
         </div>
 
         {/* Google Maps */}

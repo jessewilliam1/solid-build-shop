@@ -34,12 +34,12 @@ const Index = () => {
       {/* Hero Banner */}
       <section className="relative overflow-hidden">
         <img src={bannerHero} alt="Ferramentas com preço baixo - Rei do Lar" className="w-full h-auto block" />
-        <div className="absolute inset-0 flex items-end justify-center pb-6 md:pb-10">
-          <div className="flex flex-wrap gap-3 justify-center">
+        <div className="container mx-auto px-4">
+          <div className="flex gap-3 justify-center py-4">
             <Link to="/produtos">
-              <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 font-semibold shadow-lg">
+              <Button size="sm" className="bg-accent text-accent-foreground hover:bg-accent/90 font-semibold text-sm">
                 Ver Produtos
-                <ArrowRight className="ml-2 h-4 w-4" />
+                <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
               </Button>
             </Link>
             <a
@@ -47,7 +47,7 @@ const Index = () => {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Button size="lg" className="bg-green-600 text-white hover:bg-green-700 shadow-lg">
+              <Button size="sm" className="bg-green-600 text-white hover:bg-green-700 text-sm">
                 Fale no WhatsApp
               </Button>
             </a>
