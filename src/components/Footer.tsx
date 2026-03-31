@@ -110,6 +110,34 @@ const Footer = () => {
           </div>
         </div>
 
+        {/* Avaliação Google */}
+        <div className="mt-8 border-t border-primary-foreground/10 pt-8">
+          <a
+            href="https://www.google.com/maps/place/Rei+do+Lar"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex flex-col items-center gap-2 group"
+          >
+            <div className="flex items-center gap-2">
+              <img
+                src="https://www.google.com/favicon.ico"
+                alt="Google"
+                className="h-5 w-5"
+              />
+              <span className="text-sm font-semibold">Avaliação no Google</span>
+            </div>
+            <div className="flex items-center gap-1">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
+              ))}
+              <span className="ml-2 text-sm font-bold">5.0</span>
+            </div>
+            <p className="text-xs text-primary-foreground/60 group-hover:text-primary-foreground transition-colors">
+              ⭐ Somos 5 estrelas no Google Meu Negócio!
+            </p>
+          </a>
+        </div>
+
         {/* Google Maps */}
         <div className="mt-8 border-t border-primary-foreground/10 pt-8">
           <h4 className="mb-4 text-center text-sm font-bold uppercase tracking-wider">Nossa Localização</h4>
