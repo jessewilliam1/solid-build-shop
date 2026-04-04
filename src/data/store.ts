@@ -11,8 +11,7 @@ export const storeConfig = {
     address: "Av. João Câmara, Nº 642 – Novo Aleixo, Manaus – AM, CEP 69098-165",
   },
   social: {
-    instagram: "https://instagram.com/reidolar",
-    facebook: "https://facebook.com/reidolar",
+    instagram: "https://www.instagram.com/_reidolar_/",
   },
   whatsappMessage: "Olá, vim pelo site e tenho interesse neste produto.",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Av+João+Câmara+642+Novo+Aleixo+Manaus+AM",

@@ -18,9 +18,6 @@ const Footer = () => {
               <a href={storeConfig.social.instagram} target="_blank" rel="noopener noreferrer" className="rounded-full bg-primary-foreground/10 p-2 hover:bg-primary-foreground/20 transition-colors">
                 <Instagram className="h-5 w-5" />
               </a>
-              <a href={storeConfig.social.facebook} target="_blank" rel="noopener noreferrer" className="rounded-full bg-primary-foreground/10 p-2 hover:bg-primary-foreground/20 transition-colors">
-                <Facebook className="h-5 w-5" />
-              </a>
             </div>
           </div>
 
