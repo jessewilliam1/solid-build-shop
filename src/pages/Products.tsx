@@ -53,7 +53,7 @@ const Products = () => {
             </Select>
 
             <Select value={brandFilter} onValueChange={setBrandFilter}>
-              <SelectTrigger className="w-48"><SelectValue placeholder="Marca" /></SelectTrigger>
+              <SelectTrigger className="w-full sm:w-48"><SelectValue placeholder="Marca" /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Todas as marcas</SelectItem>
                 {brands.map((b) => <SelectItem key={b} value={b}>{b}</SelectItem>)}
