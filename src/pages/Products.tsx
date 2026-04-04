@@ -61,7 +61,7 @@ const Products = () => {
             </Select>
 
             <Select value={sortBy} onValueChange={setSortBy}>
-              <SelectTrigger className="w-48"><SelectValue placeholder="Ordenar" /></SelectTrigger>
+              <SelectTrigger className="w-full sm:w-48"><SelectValue placeholder="Ordenar" /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="featured">Destaques</SelectItem>
                 <SelectItem value="price-asc">Menor preço</SelectItem>
