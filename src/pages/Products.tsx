@@ -43,9 +43,9 @@ const Products = () => {
 
       <section className="py-8 bg-background">
         <div className="container mx-auto px-4">
-          <div className="mb-8 flex flex-wrap gap-3">
+          <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Select value={categoryFilter} onValueChange={(v) => { setSearchParams(v === "all" ? {} : { categoria: v }); }}>
-              <SelectTrigger className="w-48"><SelectValue placeholder="Categoria" /></SelectTrigger>
+              <SelectTrigger className="w-full sm:w-48"><SelectValue placeholder="Categoria" /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Todas as categorias</SelectItem>
                 {categories.map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}
@@ -53,7 +53,7 @@ const Products = () => {
             </Select>
 
             <Select value={brandFilter} onValueChange={setBrandFilter}>
-              <SelectTrigger className="w-48"><SelectValue placeholder="Marca" /></SelectTrigger>
+              <SelectTrigger className="w-full sm:w-48"><SelectValue placeholder="Marca" /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Todas as marcas</SelectItem>
                 {brands.map((b) => <SelectItem key={b} value={b}>{b}</SelectItem>)}
@@ -61,7 +61,7 @@ const Products = () => {
             </Select>
 
             <Select value={sortBy} onValueChange={setSortBy}>
-              <SelectTrigger className="w-48"><SelectValue placeholder="Ordenar" /></SelectTrigger>
+              <SelectTrigger className="w-full sm:w-48"><SelectValue placeholder="Ordenar" /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="featured">Destaques</SelectItem>
                 <SelectItem value="price-asc">Menor preço</SelectItem>
