@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Instagram, Facebook, Mail, Phone, MapPin, ExternalLink, Star } from "lucide-react";
+import { Instagram, Mail, Phone, MapPin, ExternalLink, Star } from "lucide-react";
 import { storeConfig } from "@/data/store";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo-rei-do-lar-clean.png";
