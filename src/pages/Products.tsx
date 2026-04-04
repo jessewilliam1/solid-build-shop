@@ -45,7 +45,7 @@ const Products = () => {
         <div className="container mx-auto px-4">
           <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Select value={categoryFilter} onValueChange={(v) => { setSearchParams(v === "all" ? {} : { categoria: v }); }}>
-              <SelectTrigger className="w-48"><SelectValue placeholder="Categoria" /></SelectTrigger>
+              <SelectTrigger className="w-full sm:w-48"><SelectValue placeholder="Categoria" /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Todas as categorias</SelectItem>
                 {categories.map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}
