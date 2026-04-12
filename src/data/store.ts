@@ -4,9 +4,9 @@ export const storeConfig = {
   description: "Tudo para sua obra em um só lugar. Qualidade, preço justo e atendimento especializado em Manaus – Amazonas.",
   logo: "/placeholder.svg",
   contact: {
-    whatsapp: "5592984016523",
-    whatsappDisplay: "(92) 98401-6523",
-    phone: "(92) 98401-6523",
+    whatsapp: "5592982825085",
+    whatsappDisplay: "(92) 98282-5085",
+    phone: "(92) 98282-5085",
     email: "contato@reidolar.com.br",
     address: "Av. João Câmara, Nº 642 – Novo Aleixo, Manaus – AM, CEP 69098-165",
   },
