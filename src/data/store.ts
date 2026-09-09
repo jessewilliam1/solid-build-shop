@@ -4,9 +4,9 @@ export const storeConfig = {
   description: "Tudo para sua obra em um só lugar. Qualidade, preço justo e atendimento especializado em Manaus – Amazonas.",
   logo: "/placeholder.svg",
   contact: {
-    whatsapp: "5592984016523",
-    whatsappDisplay: "(92) 98401-6523",
-    phone: "(92) 98401-6523",
+    whatsapp: "5592982825085",
+    whatsappDisplay: "(92) 98282-5085",
+    phone: "(92) 98282-5085",
     email: "contato@reidolar.com.br",
     address: "Av. João Câmara, Nº 642 – Novo Aleixo, Manaus – AM, CEP 69098-165",
   },
@@ -76,7 +76,7 @@ export const faqItems = [
     category: "Pedidos",
     questions: [
       { q: "Como faço meu pedido?", a: "Basta escolher o produto desejado e clicar em 'Pedir no WhatsApp'. Você será direcionado para nosso WhatsApp para finalizar o pedido." },
-      { q: "Posso fazer pedido por WhatsApp?", a: "Sim! Todos os pedidos são feitos pelo nosso WhatsApp (92) 98401-6523." },
+      { q: "Posso fazer pedido por WhatsApp?", a: "Sim! Todos os pedidos são feitos pelo nosso WhatsApp (92) 98282-5085." },
       { q: "Qual o pedido mínimo?", a: "Não temos pedido mínimo. Você pode comprar a quantidade que precisar." },
     ],
   },
