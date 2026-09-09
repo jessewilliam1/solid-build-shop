@@ -16,7 +16,14 @@ const badgeColors: Record<string, string> = {
 };
 
 const ProductCard = ({ product }: ProductCardProps) => {
-  const altText = `${product.name} material ${product.category === "eletrica" ? "elétrico" : "hidráulico"} em Manaus`;
+  const categoryAlt: Record<string, string> = {
+    eletrica: "elétrico",
+    hidraulica: "hidráulico",
+    ferramentas: "para construção",
+    acessorios: "de construção",
+    utilidades: "para casa",
+  };
+  const altText = `${product.name} material ${categoryAlt[product.category] || "de construção"} em Manaus`;
 
   return (
     <div className="group relative flex flex-col overflow-hidden rounded-lg border bg-card shadow-sm transition-all hover:shadow-md">
