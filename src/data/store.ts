@@ -76,7 +76,7 @@ export const faqItems = [
     category: "Pedidos",
     questions: [
       { q: "Como faço meu pedido?", a: "Basta escolher o produto desejado e clicar em 'Pedir no WhatsApp'. Você será direcionado para nosso WhatsApp para finalizar o pedido." },
-      { q: "Posso fazer pedido por WhatsApp?", a: "Sim! Todos os pedidos são feitos pelo nosso WhatsApp (92) 98401-6523." },
+      { q: "Posso fazer pedido por WhatsApp?", a: "Sim! Todos os pedidos são feitos pelo nosso WhatsApp (92) 98282-5085." },
       { q: "Qual o pedido mínimo?", a: "Não temos pedido mínimo. Você pode comprar a quantidade que precisar." },
     ],
   },

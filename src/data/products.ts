@@ -20,7 +20,7 @@ export interface Product {
   benefits?: string[];
 }
 
-const WHATSAPP = "5592984016523";
+const WHATSAPP = "5592982825085";
 const whatsappLink = (productName: string) =>
   `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá, vim pelo site e tenho interesse neste produto: ${productName}`)}`;
 
