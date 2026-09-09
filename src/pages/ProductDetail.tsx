@@ -25,7 +25,14 @@ const ProductDetail = () => {
 
   const related = products.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 4);
   const whatsappUrl = `https://wa.me/${storeConfig.contact.whatsapp}?text=${encodeURIComponent(`Olá, vim pelo site e tenho interesse neste produto: ${product.name}`)}`;
-  const altText = `${product.name} material ${product.category === "eletrica" ? "elétrico" : "hidráulico"} em Manaus`;
+  const categoryAlt: Record<string, string> = {
+    eletrica: "elétrico",
+    hidraulica: "hidráulico",
+    ferramentas: "para construção",
+    acessorios: "de construção",
+    utilidades: "para casa",
+  };
+  const altText = `${product.name} material ${categoryAlt[product.category] || "de construção"} em Manaus`;
 
   return (
     <Layout>
