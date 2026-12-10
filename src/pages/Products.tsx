@@ -1,92 +1,212 @@
-import { useState, useMemo } from "react";
+import { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
+import { X, SearchX } from "lucide-react";
 import Layout from "@/components/Layout";
 import ProductCard from "@/components/ProductCard";
+import PageHero from "@/components/PageHero";
+import { WhatsAppIcon } from "@/components/Icons";
 import { products } from "@/data/products";
 import { categories } from "@/data/categories";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Button } from "@/components/ui/button";
-import bannerProducts from "@/assets/banner-products.jpg";
+import { waLink } from "@/lib/whatsapp";
+import { useTitle } from "@/lib/useTitle";
+import loja from "@/assets/loja.webp";
 
-const brands = [...new Set(products.map((p) => p.brand))];
+const brands = [...new Set(products.map((p) => p.brand))].sort();
+const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 const Products = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const [sortBy, setSortBy] = useState("featured");
-  const categoryFilter = searchParams.get("categoria") || "all";
-  const [brandFilter, setBrandFilter] = useState("all");
+  const [params, setParams] = useSearchParams();
+  const cat = params.get("categoria") ?? "";
+  const brand = params.get("marca") ?? "";
+  const q = params.get("busca") ?? "";
+  const sort = params.get("ordem") ?? "destaque";
 
-  const filtered = useMemo(() => {
-    let result = [...products];
-    if (categoryFilter !== "all") result = result.filter((p) => p.category === categoryFilter);
-    if (brandFilter !== "all") result = result.filter((p) => p.brand === brandFilter);
-    switch (sortBy) {
-      case "price-asc": result.sort((a, b) => a.price - b.price); break;
-      case "price-desc": result.sort((a, b) => b.price - a.price); break;
-      case "featured": result.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0)); break;
+  const setParam = (key: string, value: string) => {
+    const next = new URLSearchParams(params);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    setParams(next, { replace: true });
+  };
+
+  const list = useMemo(() => {
+    let r = [...products];
+    if (cat) r = r.filter((p) => p.category === cat);
+    if (brand) r = r.filter((p) => p.brand === brand);
+    if (q) {
+      const terms = norm(q).split(/\s+/).filter(Boolean);
+      r = r.filter((p) => {
+        const hay = norm(`${p.name} ${p.brand} ${p.shortDescription}`);
+        return terms.every((t) => hay.includes(t));
+      });
     }
-    return result;
-  }, [categoryFilter, brandFilter, sortBy]);
+    if (sort === "az") r.sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+    else r.sort((a, b) => Number(b.featured) - Number(a.featured));
+    return r;
+  }, [cat, brand, q, sort]);
+
+  const catName = categories.find((c) => c.id === cat)?.name;
+  const title = q ? `Busca: “${q}”` : catName ?? (brand ? `Produtos ${brand}` : "Todos os produtos");
+  useTitle(catName ?? "Produtos");
+
+  const Chip = ({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) => (
+    <button
+      onClick={onClick}
+      className={`shrink-0 rounded border px-3.5 py-2 text-sm font-semibold transition-colors ${
+        active ? "border-navy bg-navy text-white" : "border-concrete-200 bg-white text-navy hover:border-navy"
+      }`}
+    >
+      {children}
+    </button>
+  );
+
+  const counts = (id: string) => products.filter((p) => p.category === id).length;
 
   return (
     <Layout>
-      <section className="relative bg-primary py-10 overflow-hidden">
-        <img src={bannerProducts} alt="Material de construção em Manaus - catálogo de produtos" className="absolute inset-0 w-full h-full object-cover opacity-20" />
-        <div className="absolute inset-0 bg-primary/70" />
-        <div className="relative z-10 container mx-auto px-4">
-          <h1 className="text-2xl font-bold text-primary-foreground md:text-3xl" style={{ fontFamily: 'Montserrat, sans-serif' }}>
-            Material de Construção em Manaus
-          </h1>
-          <p className="mt-2 text-sm text-primary-foreground/70">Material elétrico e hidráulico das melhores marcas. Peça pelo WhatsApp.</p>
-        </div>
-      </section>
+      <PageHero
+        crumb="Produtos"
+        eyebrow="Catálogo"
+        title={title}
+        subtitle="Preço sempre atualizado: toque em “Consultar preço” e receba o valor no WhatsApp."
+        image={loja}
+      />
 
-      <section className="py-8 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Select value={categoryFilter} onValueChange={(v) => { setSearchParams(v === "all" ? {} : { categoria: v }); }}>
-              <SelectTrigger className="w-full sm:w-48"><SelectValue placeholder="Categoria" /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">Todas as categorias</SelectItem>
-                {categories.map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}
-              </SelectContent>
-            </Select>
+      <section className="container py-8 md:py-10">
+        <div className="lg:grid lg:grid-cols-[240px_1fr] lg:gap-8">
+          {/* Filtros desktop */}
+          <aside className="hidden lg:block">
+            <div className="sticky top-[150px] space-y-6">
+              <div>
+                <h2 className="eyebrow text-concrete-600">Departamento</h2>
+                <ul className="mt-3 space-y-1">
+                  <li>
+                    <button
+                      onClick={() => setParam("categoria", "")}
+                      className={`flex w-full justify-between rounded px-3 py-2 text-left text-[15px] font-semibold ${!cat ? "bg-navy text-white" : "text-navy hover:bg-white"}`}
+                    >
+                      Todos <span className="opacity-60">{products.length}</span>
+                    </button>
+                  </li>
+                  {categories.map((c) => (
+                    <li key={c.id}>
+                      <button
+                        onClick={() => setParam("categoria", c.id)}
+                        className={`flex w-full justify-between rounded px-3 py-2 text-left text-[15px] font-semibold ${cat === c.id ? "bg-navy text-white" : "text-navy hover:bg-white"}`}
+                      >
+                        {c.name} <span className="opacity-60">{counts(c.id)}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h2 className="eyebrow text-concrete-600">Marca</h2>
+                <ul className="mt-3 space-y-1">
+                  {brands.map((b) => (
+                    <li key={b}>
+                      <label className="flex cursor-pointer items-center gap-2.5 rounded px-3 py-2 text-[15px] text-navy hover:bg-white">
+                        <input
+                          type="checkbox"
+                          checked={brand === b}
+                          onChange={() => setParam("marca", brand === b ? "" : b)}
+                          className="h-4 w-4 accent-navy"
+                        />
+                        {b}
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <a
+                href={waLink("Olá! Vim pelo site da Rei do Lar e não achei um produto. Vocês têm:\n\n")}
+                data-origem="filtro-nao-achou"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block rounded-md bg-navy p-4 text-white"
+              >
+                <p className="font-display text-lg font-bold uppercase leading-tight">Não achou?</p>
+                <p className="mt-1 text-sm text-white/70">Temos mais itens na loja do que no site.</p>
+                <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-gold">
+                  <WhatsAppIcon className="h-4 w-4" /> Perguntar
+                </span>
+              </a>
+            </div>
+          </aside>
 
-            <Select value={brandFilter} onValueChange={setBrandFilter}>
-              <SelectTrigger className="w-full sm:w-48"><SelectValue placeholder="Marca" /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">Todas as marcas</SelectItem>
-                {brands.map((b) => <SelectItem key={b} value={b}>{b}</SelectItem>)}
-              </SelectContent>
-            </Select>
+          <div>
+            {/* Filtros mobile */}
+            <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:hidden">
+              <Chip active={!cat} onClick={() => setParam("categoria", "")}>Todos</Chip>
+              {categories.map((c) => (
+                <Chip key={c.id} active={cat === c.id} onClick={() => setParam("categoria", c.id)}>
+                  {c.short}
+                </Chip>
+              ))}
+              {brands.map((b) => (
+                <Chip key={b} active={brand === b} onClick={() => setParam("marca", brand === b ? "" : b)}>
+                  {b}
+                </Chip>
+              ))}
+            </div>
 
-            <Select value={sortBy} onValueChange={setSortBy}>
-              <SelectTrigger className="w-full sm:w-48"><SelectValue placeholder="Ordenar" /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="featured">Destaques</SelectItem>
-                <SelectItem value="price-asc">Menor preço</SelectItem>
-                <SelectItem value="price-desc">Maior preço</SelectItem>
-              </SelectContent>
-            </Select>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 lg:mt-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="text-sm text-concrete-600">
+                  <strong className="text-navy">{list.length}</strong> {list.length === 1 ? "produto" : "produtos"}
+                </p>
+                {[q && { k: "busca", l: `“${q}”` }, brand && { k: "marca", l: brand }]
+                  .filter(Boolean)
+                  .map((f) => {
+                    const ff = f as { k: string; l: string };
+                    return (
+                      <button
+                        key={ff.k}
+                        onClick={() => setParam(ff.k, "")}
+                        className="inline-flex items-center gap-1 rounded-full bg-gold-100 px-3 py-1 text-[13px] font-semibold text-navy"
+                      >
+                        {ff.l} <X className="h-3.5 w-3.5" />
+                      </button>
+                    );
+                  })}
+              </div>
+              <label className="flex items-center gap-2 text-sm text-concrete-600">
+                Ordenar
+                <select
+                  value={sort}
+                  onChange={(e) => setParam("ordem", e.target.value === "destaque" ? "" : e.target.value)}
+                  className="h-10 rounded border border-concrete-200 bg-white px-3 font-semibold text-navy focus:border-navy focus:outline-none"
+                >
+                  <option value="destaque">Destaques</option>
+                  <option value="az">Nome (A–Z)</option>
+                </select>
+              </label>
+            </div>
 
-            {(categoryFilter !== "all" || brandFilter !== "all") && (
-              <Button variant="ghost" size="sm" onClick={() => { setSearchParams({}); setBrandFilter("all"); }}>
-                Limpar filtros
-              </Button>
+            {list.length > 0 ? (
+              <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+                {list.map((p) => (
+                  <ProductCard key={p.id} product={p} />
+                ))}
+              </div>
+            ) : (
+              <div className="mt-5 rounded-md border border-dashed border-concrete-200 bg-white px-6 py-14 text-center">
+                <SearchX className="mx-auto h-12 w-12 text-concrete-400" />
+                <p className="mt-4 font-display text-2xl font-bold uppercase text-navy">Não está no site, mas pode estar na loja</p>
+                <p className="mx-auto mt-2 max-w-md text-concrete-600">
+                  Pergunte pelo WhatsApp{q ? ` por “${q}”` : ""} e a gente confirma a disponibilidade e o preço.
+                </p>
+                <a
+                  href={waLink(`Olá! Vim pelo site da Rei do Lar. Vocês têm ${q ? `"${q}"` : "este produto"}?`)}
+                  data-origem="busca-vazia"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-zap mt-6 h-12 px-6"
+                >
+                  <WhatsAppIcon className="h-5 w-5" /> Perguntar no WhatsApp
+                </a>
+              </div>
             )}
           </div>
-
-          <p className="mb-4 text-sm text-muted-foreground">{filtered.length} produto(s) encontrado(s)</p>
-
-          <div className="grid gap-4 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-            {filtered.map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
-          </div>
-
-          {filtered.length === 0 && (
-            <p className="py-20 text-center text-muted-foreground">Nenhum produto encontrado com os filtros selecionados.</p>
-          )}
         </div>
       </section>
     </Layout>

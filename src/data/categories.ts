@@ -1,15 +1,13 @@
 export interface Category {
   id: string;
   name: string;
-  slug: string;
-  icon: string;
-  image: string;
+  short: string;
+  icon: "Zap" | "Droplets" | "Hammer";
+  blurb: string;
 }
 
 export const categories: Category[] = [
-  { id: "eletrica", name: "Material Elétrico", slug: "eletrica", icon: "Zap", image: "/placeholder.svg" },
-  { id: "hidraulica", name: "Material Hidráulico", slug: "hidraulica", icon: "Droplets", image: "/placeholder.svg" },
-  { id: "ferramentas", name: "Ferramentas", slug: "ferramentas", icon: "Hammer", image: "/placeholder.svg" },
-  { id: "acessorios", name: "Acessórios", slug: "acessorios", icon: "Wrench", image: "/placeholder.svg" },
-  { id: "utilidades", name: "Utilidades", slug: "utilidades", icon: "Package", image: "/placeholder.svg" },
+  { id: "eletrica", name: "Material Elétrico", short: "Elétrica", icon: "Zap", blurb: "Tomadas, interruptores e plafons da linha Tramontina Aria." },
+  { id: "hidraulica", name: "Material Hidráulico", short: "Hidráulica", icon: "Droplets", blurb: "Sifões, ralos, caixas sifonadas e assentos Astra." },
+  { id: "ferramentas", name: "Ferramentas", short: "Ferramentas", icon: "Hammer", blurb: "Ferramentas elétricas pra obra e manutenção." },
 ];

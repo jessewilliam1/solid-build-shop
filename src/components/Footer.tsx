@@ -1,180 +1,82 @@
 import { Link } from "react-router-dom";
-import { Instagram, Mail, Phone, MapPin, ExternalLink, Star } from "lucide-react";
+import { MapPin, Phone, Mail, Instagram } from "lucide-react";
 import { storeConfig } from "@/data/store";
-import { Button } from "@/components/ui/button";
-import logo from "@/assets/logo-rei-do-lar-clean.png";
-import paymentMethods from "@/assets/payment-methods.png";
+import { categories } from "@/data/categories";
+import { waLink } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "./Icons";
+import logo from "@/assets/logo.webp";
+import pagamentos from "@/assets/pagamentos.png";
 
-const Footer = () => {
-  return (
-    <footer className="bg-primary text-primary-foreground">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Brand */}
-          <div>
-            <img src={logo} alt="Rei do Lar – Materiais de Construção" className="h-20 w-auto mb-4" />
-            <p className="text-sm text-primary-foreground/70">{storeConfig.description}</p>
-            <div className="mt-4 flex gap-3">
-              <a href={storeConfig.social.instagram} target="_blank" rel="noopener noreferrer" className="rounded-full bg-primary-foreground/10 p-2 hover:bg-primary-foreground/20 transition-colors">
-                <Instagram className="h-5 w-5" />
-              </a>
-            </div>
-          </div>
+const Footer = () => (
+  <footer className="bg-navy-900 text-white/75">
+    <div className="hazard h-2" />
+    <div className="container grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
+      <div>
+        <img src={logo} alt="Rei do Lar Materiais de Construção" className="h-24 w-auto" />
+        <p className="mt-4 max-w-xs text-sm leading-relaxed">
+          Material elétrico, hidráulico e ferramentas no Novo Aleixo. Orçamento rápido pelo WhatsApp e entrega em Manaus.
+        </p>
+        <a
+          href={storeConfig.social.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-gold"
+        >
+          <Instagram className="h-4 w-4" /> {storeConfig.social.instagramHandle}
+        </a>
+      </div>
 
-          {/* Links Rápidos */}
-          <div>
-            <h4 className="mb-4 text-sm font-bold uppercase tracking-wider">Links Rápidos</h4>
-            <ul className="space-y-2 text-sm text-primary-foreground/70">
-              {[
-                { label: "Produtos", path: "/produtos" },
-                { label: "Ofertas", path: "/ofertas" },
-                { label: "Lançamentos", path: "/lancamentos" },
-                { label: "Guia de Medidas", path: "/guia-medidas" },
-                { label: "Sobre a Empresa", path: "/sobre" },
-                { label: "Contato", path: "/contato" },
-              ].map((l) => (
-                <li key={l.path}>
-                  <Link to={l.path} className="hover:text-primary-foreground transition-colors">{l.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+      <div>
+        <h3 className="eyebrow text-gold">Departamentos</h3>
+        <ul className="mt-4 space-y-2.5 text-sm">
+          {categories.map((c) => (
+            <li key={c.id}><Link to={`/produtos?categoria=${c.id}`} className="hover:text-white">{c.name}</Link></li>
+          ))}
+          <li><Link to="/produtos" className="hover:text-white">Todos os produtos</Link></li>
+          <li><Link to="/calculadora" className="hover:text-white">Calculadora de obra</Link></li>
+        </ul>
+      </div>
 
-          {/* Endereço & Contato */}
-          <div>
-            <h4 className="mb-4 text-sm font-bold uppercase tracking-wider">Endereço</h4>
-            <ul className="space-y-3 text-sm text-primary-foreground/70">
-              <li>
-                <a
-                  href={storeConfig.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-start gap-2 hover:text-primary-foreground transition-colors group"
-                >
-                  <MapPin className="h-4 w-4 shrink-0 mt-0.5" />
-                  <span>
-                    Av. João Câmara, Nº 642<br />Novo Aleixo<br />Manaus – AM<br />CEP 69098-165
-                  </span>
-                  <ExternalLink className="h-3 w-3 shrink-0 mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity" />
-                </a>
-              </li>
-              <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 shrink-0" />
-                <span>{storeConfig.contact.whatsappDisplay}</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 shrink-0" />
-                <span>{storeConfig.contact.email}</span>
-              </li>
-            </ul>
-            <div className="mt-4">
-              <a
-                href={`https://wa.me/${storeConfig.contact.whatsapp}?text=${encodeURIComponent(storeConfig.whatsappMessage)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Button className="bg-green-600 hover:bg-green-700 text-white text-sm">
-                  WhatsApp {storeConfig.contact.whatsappDisplay}
-                </Button>
-              </a>
-            </div>
-          </div>
+      <div>
+        <h3 className="eyebrow text-gold">Institucional</h3>
+        <ul className="mt-4 space-y-2.5 text-sm">
+          <li><Link to="/sobre" className="hover:text-white">Sobre a loja</Link></li>
+          <li><Link to="/faq" className="hover:text-white">Dúvidas frequentes</Link></li>
+          <li><Link to="/contato" className="hover:text-white">Contato</Link></li>
+        </ul>
+      </div>
 
-          {/* Políticas */}
-          <div>
-            <h4 className="mb-4 text-sm font-bold uppercase tracking-wider">Políticas</h4>
-            <ul className="space-y-2 text-sm text-primary-foreground/70">
-              <li><span className="cursor-pointer hover:text-primary-foreground transition-colors">Política de Trocas</span></li>
-              <li><span className="cursor-pointer hover:text-primary-foreground transition-colors">Política de Privacidade</span></li>
-              <li><span className="cursor-pointer hover:text-primary-foreground transition-colors">Termos de Uso</span></li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Formas de Pagamento + Avaliação Google */}
-        <div className="mt-10 border-t border-primary-foreground/10 pt-8">
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-16">
-            {/* Pagamento */}
-            <div className="text-center">
-              <h4 className="mb-4 text-sm font-bold uppercase tracking-wider">Formas de Pagamento</h4>
-              <img
-                src={paymentMethods}
-                alt="Aceitamos Visa, Mastercard, Elo, Hipercard, American Express e PIX"
-                className="mx-auto h-16 w-auto sm:h-20"
-                loading="lazy"
-              />
-              <p className="mt-2 text-xs text-primary-foreground/50">
-                Aceitamos todos os cartões de crédito, PIX e dinheiro
-              </p>
-            </div>
-
-            {/* Avaliação Google */}
-            <a
-              href="https://www.google.com/maps/place/Rei+do+Lar"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex flex-col items-center gap-2 group text-center"
-            >
-              <div className="flex items-center gap-2">
-                <img src="https://www.google.com/favicon.ico" alt="Google" className="h-5 w-5" />
-                <span className="text-sm font-semibold">Avaliação no Google</span>
-              </div>
-              <div className="flex items-center gap-1">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
-                ))}
-                <span className="ml-2 text-sm font-bold">5.0</span>
-              </div>
-              <p className="text-xs text-primary-foreground/60 group-hover:text-primary-foreground transition-colors">
-                ⭐ Somos 5 estrelas no Google Meu Negócio!
-              </p>
+      <div>
+        <h3 className="eyebrow text-gold">Atendimento</h3>
+        <ul className="mt-4 space-y-3 text-sm">
+          <li>
+            <a href={storeConfig.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex gap-2.5 hover:text-white">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" /> {storeConfig.contact.address}
             </a>
-          </div>
-        </div>
+          </li>
+          <li className="flex gap-2.5"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold" /> {storeConfig.contact.phone}</li>
+          <li className="flex gap-2.5"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" /> {storeConfig.contact.email}</li>
+        </ul>
+        <a href={waLink()} data-origem="rodape" target="_blank" rel="noopener noreferrer" className="btn-zap mt-5 h-11 px-5">
+          <WhatsAppIcon className="h-5 w-5" /> Chamar no WhatsApp
+        </a>
+      </div>
+    </div>
 
-        {/* Google Maps */}
-        <div className="mt-8 border-t border-primary-foreground/10 pt-8">
-          <h4 className="mb-4 text-center text-sm font-bold uppercase tracking-wider">Nossa Localização</h4>
-          <div className="overflow-hidden rounded-lg">
-            <iframe
-              title="Localização Rei do Lar – Materiais de Construção em Manaus"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3984.0!2d-59.9553!3d-3.0346!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zM8KwMDInMDQuNiJTIDU5wrA1NycxOS4xIlc!5e0!3m2!1spt-BR!2sbr!4v1700000000000"
-              width="100%"
-              height="200"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="w-full"
-            />
-          </div>
-        </div>
-
-        {/* Newsletter */}
-        <div className="mt-8 border-t border-primary-foreground/10 pt-8">
-          <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
-            <div>
-              <h4 className="text-sm font-bold">Receba nossas ofertas</h4>
-              <p className="text-xs text-primary-foreground/60">Cadastre-se e fique por dentro das novidades.</p>
-            </div>
-            <div className="flex w-full max-w-sm gap-2">
-              <input
-                type="email"
-                placeholder="Seu e-mail"
-                className="flex-1 rounded-md bg-primary-foreground/10 px-4 py-2 text-sm text-primary-foreground placeholder:text-primary-foreground/40 outline-none focus:ring-2 focus:ring-accent"
-              />
-              <Button className="bg-accent text-accent-foreground hover:bg-accent/90">Cadastrar</Button>
-            </div>
-          </div>
-        </div>
-
-        {/* Copyright */}
-        <div className="mt-8 border-t border-primary-foreground/10 pt-6 text-center text-xs text-primary-foreground/50">
-          © {new Date().getFullYear()} {storeConfig.name} – Materiais de Construção. Todos os direitos reservados. | Material de construção em Manaus – AM
+    <div className="border-t border-white/10">
+      <div className="container flex flex-col items-center justify-between gap-4 py-5 md:flex-row">
+        <p className="text-xs text-white/55">
+          © {new Date().getFullYear()} {storeConfig.fullName} · Manaus – AM
+        </p>
+        <div className="flex items-center gap-3">
+          <span className="text-xs text-white/55">Aceitamos</span>
+          <span className="rounded bg-white px-2 py-1">
+            <img src={pagamentos} alt="Visa, Mastercard, Elo, Hipercard, American Express e PIX" className="h-6 w-auto" />
+          </span>
         </div>
       </div>
-    </footer>
-  );
-};
+    </div>
+  </footer>
+);
 
 export default Footer;

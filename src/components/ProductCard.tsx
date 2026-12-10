@@ -1,77 +1,62 @@
 import { Link } from "react-router-dom";
-import { MessageCircle, Eye } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Check, Plus } from "lucide-react";
 import type { Product } from "@/data/products";
+import { productPriceLink } from "@/lib/whatsapp";
+import { useQuote } from "@/lib/quote";
+import { WhatsAppIcon } from "./Icons";
 
-interface ProductCardProps {
-  product: Product;
-}
-
-const badgeColors: Record<string, string> = {
-  "Oferta": "bg-red-500 text-white hover:bg-red-500",
-  "Mais Vendido": "bg-accent text-accent-foreground hover:bg-accent",
-  "Novo": "bg-green-600 text-white hover:bg-green-600",
-  "Destaque": "bg-primary text-primary-foreground hover:bg-primary",
-};
-
-const ProductCard = ({ product }: ProductCardProps) => {
-  const categoryAlt: Record<string, string> = {
-    eletrica: "elétrico",
-    hidraulica: "hidráulico",
-    ferramentas: "para construção",
-    acessorios: "de construção",
-    utilidades: "para casa",
-  };
-  const altText = `${product.name} material ${categoryAlt[product.category] || "de construção"} em Manaus`;
+const ProductCard = ({ product }: { product: Product }) => {
+  const { add, has } = useQuote();
+  const inList = has(product.id);
 
   return (
-    <div className="group relative flex flex-col overflow-hidden rounded-lg border bg-card shadow-sm transition-all hover:shadow-md">
+    <article className="group relative flex flex-col overflow-hidden rounded-md border border-concrete-200 bg-white transition-shadow hover:shadow-lift">
       {product.badge && (
-        <div className="absolute left-3 top-3 z-10">
-          <Badge className={badgeColors[product.badge] || ""}>{product.badge}</Badge>
-        </div>
+        <span className="absolute left-0 top-3 z-10 bg-gold px-2.5 py-1 font-display text-[12px] font-bold uppercase tracking-wider text-navy">
+          {product.badge}
+        </span>
       )}
 
-      <Link to={`/produto/${product.id}`} className="relative aspect-square overflow-hidden bg-muted">
+      <Link to={`/produto/${product.id}`} className="relative block aspect-square bg-white p-5">
         <img
           src={product.images[0]}
-          alt={altText}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          alt={product.name}
           loading="lazy"
+          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.04]"
         />
       </Link>
 
-      <div className="flex flex-1 flex-col p-4">
-        <p className="text-xs text-muted-foreground">{product.brand}</p>
-        <Link to={`/produto/${product.id}`}>
-          <h3 className="mt-1 line-clamp-2 text-sm font-semibold text-foreground hover:text-accent transition-colors">
+      <div className="flex flex-1 flex-col border-t border-concrete-100 p-3.5 sm:p-4">
+        <p className="eyebrow text-[11px] text-royal">{product.brand}</p>
+        <Link to={`/produto/${product.id}`} className="mt-1">
+          <h3 className="line-clamp-2 min-h-[2.6em] font-sans text-[15px] font-semibold leading-snug text-navy hover:underline">
             {product.name}
           </h3>
         </Link>
-        <p className="mt-1 text-xs text-muted-foreground">{product.unit}</p>
+        <p className="mt-1 text-[13px] text-concrete-600">{product.unit}</p>
 
         <div className="mt-auto pt-3">
-          <p className="text-lg font-bold text-foreground">
-            R$ {product.price.toFixed(2).replace(".", ",")}
-          </p>
-        </div>
-
-        <div className="mt-3 flex gap-2">
-          <a href={product.buyLink} target="_blank" rel="noopener noreferrer" className="flex-1">
-            <Button className="w-full bg-green-600 text-white hover:bg-green-700 text-xs" size="sm">
-              <MessageCircle className="mr-1 h-3.5 w-3.5" />
-              Pedir no WhatsApp
-            </Button>
+          <a
+            href={productPriceLink(product)}
+            data-origem="card-produto"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-zap h-11 w-full text-[14px] sm:text-[15px]"
+          >
+            <WhatsAppIcon className="h-[18px] w-[18px]" /> Consultar preço
           </a>
-          <Link to={`/produto/${product.id}`}>
-            <Button variant="outline" size="sm" className="text-xs">
-              <Eye className="h-3.5 w-3.5" />
-            </Button>
-          </Link>
+          <button
+            onClick={() => add(product.id)}
+            className={`mt-2 flex h-9 w-full items-center justify-center gap-1.5 rounded text-[13px] font-semibold transition-colors ${
+              inList ? "bg-gold-100 text-navy" : "text-navy hover:bg-concrete-50"
+            }`}
+          >
+            {inList ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+            {inList ? "Na lista · somar +1" : "Adicionar à lista"}
+          </button>
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 
