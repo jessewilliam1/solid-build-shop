@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Painel de contatos · Rei do Lar</title>
+<link rel="icon" href="/favicon.png" />
+<style>
+  :root { --navy:#0E1E47; --navy2:#17295C; --gold:#F5B800; --zap:#128C4A; --bg:#F6F5F2; --line:#DDDAD3; --txt:#2B2925; --mut:#5F5B53; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--txt); }
+  .top { background:var(--navy); color:#fff; }
+  .stripe { height:6px; background:repeating-linear-gradient(-45deg,var(--gold) 0 10px,var(--navy) 10px 20px); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 18px; }
+  .top .wrap { display:flex; align-items:center; gap:14px; padding-top:14px; padding-bottom:14px; }
+  .top img { height:56px; }
+  .top h1 { margin:0; font-size:22px; letter-spacing:.02em; text-transform:uppercase; font-weight:800; }
+  .top p { margin:2px 0 0; color:rgba(255,255,255,.7); font-size:13px; }
+  .sair { margin-left:auto; background:none; border:1px solid rgba(255,255,255,.3); color:#fff; border-radius:4px; padding:8px 12px; cursor:pointer; font:inherit; font-size:13px; }
+  .login { max-width:380px; margin:60px auto; background:#fff; border:1px solid var(--line); border-radius:8px; padding:28px; }
+  .login h2 { margin:0 0 6px; color:var(--navy); text-transform:uppercase; }
+  .login p { margin:0 0 18px; color:var(--mut); font-size:14px; }
+  input { width:100%; height:48px; border:2px solid var(--line); border-radius:4px; padding:0 12px; font:inherit; font-size:17px; color:var(--navy); }
+  input:focus { outline:none; border-color:var(--navy); }
+  .btn { margin-top:12px; width:100%; height:48px; border:0; border-radius:4px; background:var(--navy); color:#fff; font:inherit; font-weight:700; font-size:16px; cursor:pointer; }
+  .erro { color:#B8221A; font-size:14px; margin-top:10px; min-height:20px; }
+  main { padding:26px 0 50px; }
+  .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:18px; }
+  .card .n { font-size:44px; font-weight:800; color:var(--navy); line-height:1; }
+  .card .l { margin-top:6px; color:var(--mut); font-size:14px; }
+  .card.destaque { background:var(--navy); border-color:var(--navy); }
+  .card.destaque .n { color:var(--gold); }
+  .card.destaque .l { color:rgba(255,255,255,.75); }
+  .box { background:#fff; border:1px solid var(--line); border-radius:8px; padding:20px; margin-top:14px; }
+  .box h3 { margin:0 0 4px; color:var(--navy); text-transform:uppercase; font-size:17px; letter-spacing:.02em; }
+  .box .sub { margin:0 0 14px; color:var(--mut); font-size:13px; }
+  .grafico { display:flex; align-items:flex-end; gap:4px; height:170px; border-bottom:1px solid var(--line); }
+  .barra { flex:1; background:var(--navy); border-radius:3px 3px 0 0; min-height:2px; position:relative; }
+  .barra.hoje { background:var(--gold); }
+  .barra span { position:absolute; top:-18px; left:50%; transform:translateX(-50%); font-size:11px; color:var(--mut); }
+  .eixo { display:flex; justify-content:space-between; font-size:12px; color:var(--mut); margin-top:6px; }
+  .duas { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .duas .box { margin-top:14px; }
+  .lista { list-style:none; margin:0; padding:0; }
+  .lista li { display:grid; grid-template-columns:1fr auto; gap:10px; padding:9px 0; border-top:1px solid #EDEBE6; font-size:15px; }
+  .lista li:first-child { border-top:0; }
+  .lista .barrinha { grid-column:1 / -1; height:6px; background:#EDEBE6; border-radius:3px; overflow:hidden; margin-top:-4px; }
+  .lista .barrinha i { display:block; height:100%; background:var(--zap); }
+  .lista b { color:var(--navy); }
+  .vazio { color:var(--mut); font-size:14px; padding:10px 0; }
+  .nota { margin-top:16px; color:var(--mut); font-size:13px; line-height:1.5; }
+  .atualizar { font-size:13px; color:var(--mut); margin:0 0 12px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+  .atualizar button { background:#fff; border:1px solid var(--line); border-radius:4px; padding:7px 12px; font:inherit; font-size:13px; cursor:pointer; color:var(--navy); font-weight:600; }
+  [hidden] { display:none !important; }
+  @media (max-width:760px) {
+    .cards { grid-template-columns:1fr 1fr; }
+    .duas { grid-template-columns:1fr; }
+    .card .n { font-size:36px; }
+    .barra span { display:none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <img src="/favicon.png" alt="" />
+    <div>
+      <h1>Painel de contatos</h1>
+      <p>Pessoas que chamaram a Rei do Lar no WhatsApp pelo site</p>
+    </div>
+    <button class="sair" id="sair" hidden>Sair</button>
+  </div>
+  <div class="stripe"></div>
+</header>
+
+<section class="login" id="login">
+  <h2>Entrar</h2>
+  <p>Digite a senha do painel.</p>
+  <form id="form">
+    <input id="senha" type="password" autocomplete="current-password" placeholder="Senha" required />
+    <button class="btn" type="submit">Ver painel</button>
+    <div class="erro" id="erro"></div>
+  </form>
+</section>
+
+<main id="painel" hidden>
+  <div class="wrap">
+    <p class="atualizar"><span id="desde"></span><button id="recarregar">Atualizar</button></p>
+    <div class="cards">
+      <div class="card destaque"><div class="n" id="hoje">0</div><div class="l">contatos hoje</div></div>
+      <div class="card"><div class="n" id="dias7">0</div><div class="l">últimos 7 dias</div></div>
+      <div class="card"><div class="n" id="dias30">0</div><div class="l">últimos 30 dias</div></div>
+      <div class="card"><div class="n" id="total">0</div><div class="l">desde o início</div></div>
+    </div>
+
+    <div class="box">
+      <h3>Contatos por dia</h3>
+      <p class="sub">Últimos 30 dias · amarelo = hoje</p>
+      <div class="grafico" id="grafico"></div>
+      <div class="eixo"><span id="eixoIni"></span><span>hoje</span></div>
+    </div>
+
+    <div class="duas">
+      <div class="box">
+        <h3>Produtos mais consultados</h3>
+        <p class="sub">Últimos 30 dias · inclui as listas de orçamento</p>
+        <ul class="lista" id="produtos"></ul>
+      </div>
+      <div class="box">
+        <h3>De onde clicaram</h3>
+        <p class="sub">Últimos 30 dias · <span id="listas">0</span> listas de orçamento enviadas</p>
+        <ul class="lista" id="origens"></ul>
+      </div>
+    </div>
+
+    <p class="nota">
+      Cada contato é uma pessoa que tocou num botão de WhatsApp do site e abriu a conversa com a loja.
+      Quem chega pelo site manda a mensagem começando com <b>"Vim pelo site da Rei do Lar"</b>, então dá pra conferir no próprio WhatsApp.
+    </p>
+  </div>
+</main>
+
+<script>
+  const URL_RPC = "https://teuhtwgxsrzfygkmotgb.supabase.co/rest/v1/rpc/painel_resumo";
+  const KEY = "sb_publishable_cNHqrfde9fquJ4X9ivAQgA__dJ0WBC_";
+  const NOMES = {
+    "card-produto": "Botão do produto (catálogo)",
+    "pagina-produto": "Página do produto",
+    "barra-mobile-produto": "Página do produto (celular)",
+    "lista-orcamento": "Lista de orçamento",
+    "hero": "Botão principal da página inicial",
+    "header": "Número no topo do site",
+    "botao-flutuante": "Botão verde flutuante",
+    "rodape": "Rodapé",
+    "menu-mobile": "Menu do celular",
+    "bloco-lista": "\"Tem uma lista de material?\"",
+    "card-outros-materiais": "\"Não achou o que precisa?\"",
+    "filtro-nao-achou": "\"Não achou?\" no catálogo",
+    "busca-vazia": "Busca sem resultado",
+    "sobre": "Página Sobre",
+    "faq": "Página de dúvidas",
+    "contato-card": "Página de contato",
+    "formulario-contato": "Formulário de contato",
+    "404": "Página não encontrada",
+    "site": "Outros botões"
+  };
+  const nomeOrigem = (o) => NOMES[o] || (o.startsWith("calculadora-") ? "Calculadora (" + o.slice(12) + ")" : o);
+  const $ = (id) => document.getElementById(id);
+  let senhaAtual = "";
+  try { senhaAtual = localStorage.getItem("rdl_painel") || ""; } catch (e) {}
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c])); }
+
+  function lista(el, itens, chave, nome) {
+    if (!itens.length) { el.innerHTML = '<li class="vazio">Ainda sem dados.</li>'; return; }
+    const max = Math.max(...itens.map((i) => i.total));
+    el.innerHTML = itens.map((i) =>
+      '<li><span>' + esc(nome(i[chave])) + '</span><b>' + i.total + '</b>' +
+      '<span class="barrinha"><i style="width:' + Math.round((i.total / max) * 100) + '%"></i></span></li>'
+    ).join("");
+  }
+
+  function desenhar(d) {
+    $("hoje").textContent = d.hoje; $("dias7").textContent = d.dias7;
+    $("dias30").textContent = d.dias30; $("total").textContent = d.total;
+    $("listas").textContent = d.listas30;
+    $("desde").textContent = d.desde
+      ? "Contando desde " + new Date(d.desde).toLocaleDateString("pt-BR") + " · atualizado às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
+      : "Ainda não houve nenhum clique.";
+    const dias = d.por_dia || [];
+    const max = Math.max(1, ...dias.map((x) => x.total));
+    $("grafico").innerHTML = dias.map((x, i) =>
+      '<div class="barra' + (i === dias.length - 1 ? " hoje" : "") + '" title="' + x.dia.split("-").reverse().join("/") + ': ' + x.total + '" style="height:' + Math.max(1, (x.total / max) * 100) + '%">' +
+      (x.total ? '<span>' + x.total + '</span>' : '') + '</div>'
+    ).join("");
+    $("eixoIni").textContent = dias.length ? dias[0].dia.split("-").reverse().slice(0, 2).join("/") : "";
+    lista($("produtos"), d.top_produtos || [], "produto", (p) => p);
+    lista($("origens"), d.por_origem || [], "origem", nomeOrigem);
+  }
+
+  async function carregar(senha) {
+    const r = await fetch(URL_RPC, {
+      method: "POST",
+      headers: { apikey: KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ senha })
+    });
+    if (!r.ok) throw new Error(r.status === 400 || r.status === 401 || r.status === 403 ? "senha" : "rede");
+    return r.json();
+  }
+
+  async function entrar(senha) {
+    $("erro").textContent = "";
+    try {
+      const d = await carregar(senha);
+      senhaAtual = senha;
+      try { localStorage.setItem("rdl_painel", senha); } catch (e) {}
+      $("login").hidden = true; $("painel").hidden = false; $("sair").hidden = false;
+      desenhar(d);
+    } catch (e) {
+      $("login").hidden = false; $("painel").hidden = true;
+      $("erro").textContent = e.message === "senha" ? "Senha incorreta." : "Não deu pra carregar. Confira a internet e tente de novo.";
+    }
+  }
+
+  $("form").addEventListener("submit", (e) => { e.preventDefault(); entrar($("senha").value.trim()); });
+  $("recarregar").addEventListener("click", () => entrar(senhaAtual));
+  $("sair").addEventListener("click", () => {
+    try { localStorage.removeItem("rdl_painel"); } catch (e) {}
+    senhaAtual = ""; $("senha").value = ""; $("painel").hidden = true; $("login").hidden = false; $("sair").hidden = true;
+  });
+  if (senhaAtual) entrar(senhaAtual);
+</script>
+</body>
+</html>
