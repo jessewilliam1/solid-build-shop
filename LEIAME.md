@@ -15,3 +15,4 @@ Suba esta pasta no GitHub e importe na Vercel. Ela reconhece o Vite sozinha (bui
 - **WhatsApp, endereço, Instagram:** `src/data/store.ts`.
 - **Medir os cliques no WhatsApp:** em `src/data/store.ts`, cole o ID do Pixel da Meta em `metaPixelId` (e o do GA4 em `ga4Id`, se usar). Cada clique em qualquer botão de WhatsApp vira o evento **Contact** no Pixel.
 - **Perguntas frequentes e depoimentos:** `src/data/store.ts`.
+
